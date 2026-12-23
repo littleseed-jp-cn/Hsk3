@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LittleSeed - 90 Ngày Chinh Phục Song Ngữ Nhật - Trung (Cho Bé)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.5/dist/hanzi-writer.min.js"></script>
+<style>
+  :root {
+    --primary: #3b82f6;
+    --primary-dark: #2563eb;
+    --secondary: #10b981;
+    --accent: #fbbf24;
+    --pink: #f472b6;
+    --jp-color: #e11d48;
+    --cn-color: #d97706;
+    --bg: #fefce8;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Nunito', 'Segoe UI', system-ui, -apple-system, sans-serif; }
+  body {
+    background: linear-gradient(180deg, #e0f2fe 0%, #fef9c3 45%, #dcfce7 100%);
+    background-attachment: fixed;
+    color: var(--text);
+    line-height: 1.5;
+    min-height: 100vh;
+  }
+
+  .en-sub {
+    display: block;
+    font-size: 0.78em;
+    font-weight: 700;
+    color: #0284c7;
+    font-style: italic;
+    margin-top: 2px;
+  }
+  .brand .en-sub { color: #fef08a; font-size: 0.76rem; font-weight: 700; }
+
+  header {
+    background: linear-gradient(135deg, #2563eb 0%, #3b82f6 50%, #10b981 100%);
+    color: white; padding: 1rem 1.5rem; position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 6px 20px rgba(37, 99, 235, 0.25);
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.85rem;
+    border-bottom: 4px solid #fde047;
+  }
+  .brand h1 { font-size: 1.35rem; font-weight: 900; letter-spacing: 0.2px; text-shadow: 0 2px 4px rgba(0,0,0,0.15); }
+  .brand p { font-size: 0.82rem; opacity: 0.95; font-weight: 600; }
+  .stats-bar { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+  .badge-stat {
+    background: rgba(255,255,255,0.22); backdrop-filter: blur(6px);
+    padding: 0.42rem 0.85rem; border-radius: 999px; font-weight: 800; font-size: 0.85rem;
+    display: flex; align-items: center; gap: 0.35rem; cursor: pointer; transition: 0.2s;
+    border: 2px solid rgba(255,255,255,0.35);
+  }
+  .badge-stat:hover { background: rgba(255,255,255,0.35); transform: scale(1.04); }
+  .btn-trophy {
+    background: #ffffff; color: #1e3a8a; border: none; padding: 0.48rem 0.95rem;
+    border-radius: 999px; font-weight: 800; cursor: pointer; font-size: 0.84rem; transition: 0.2s;
+    box-shadow: 0 4px 0 #cbd5e1;
+  }
+  .btn-trophy:hover { transform: translateY(-2px); box-shadow: 0 6px 0 #cbd5e1; }
+  .btn-gift {
+    background: #10b981; color: white; border: none; padding: 0.48rem 0.95rem;
+    border-radius: 999px; font-weight: 800; cursor: pointer; font-size: 0.84rem; transition: 0.2s;
+    text-decoration: none; display: inline-flex; align-items: center; gap: 0.3rem;
+    box-shadow: 0 4px 0 #047857;
+  }
+  .btn-gift:hover { transform: translateY(-2px); box-shadow: 0 6px 0 #047857; }
+  .btn-vip {
+    background: var(--accent); color: #1e293b; border: none; padding: 0.48rem 0.95rem;
+    border-radius: 999px; font-weight: 800; cursor: pointer; font-size: 0.84rem; transition: 0.2s;
+    box-shadow: 0 4px 0 #d97706;
+  }
+  .btn-vip:hover { transform: translateY(-2px); box-shadow: 0 6px 0 #d97706; }
+
+  .container { max-width: 1340px; margin: 1.5rem auto; padding: 0 1rem; display: grid; grid-template-columns: 320px 1fr; gap: 1.5rem; }
+  @media (max-width: 960px) { .container { grid-template-columns: 1fr; } }
+
+  .sidebar-col { display: flex; flex-direction: column; gap: 1.15rem; }
+  .sidebar {
+    background: var(--card); border-radius: 22px; border: 3px solid #bfdbfe;
+    padding: 1.1rem; display: flex; flex-direction: column;
+    box-shadow: 0 8px 20px rgba(59, 130, 246, 0.1);
+  }
+  .sidebar-header h2 { font-size: 1.08rem; font-weight: 900; color: #1e40af; margin-bottom: 0.5rem; }
+  .filter-tabs { display: flex; gap: 0.35rem; margin-bottom: 0.65rem; }
+  .filter-btn {
+    flex: 1; padding: 0.4rem; border: 2px solid var(--border); background: #f8fafc;
+    border-radius: 12px; font-size: 0.76rem; cursor: pointer; font-weight: 800; transition: 0.15s;
+  }
+  .filter-btn.active { background: var(--primary); color: white; border-color: var(--primary); box-shadow: 0 3px 0 #1d4ed8; }
+  .day-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.45rem; max-height: 290px; overflow-y: auto; padding-right: 4px; }
+  .day-btn {
+    aspect-ratio: 1; border-radius: 12px; border: 2px solid #e2e8f0; background: white;
+    font-weight: 800; font-size: 0.88rem; cursor: pointer; position: relative;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; transition: 0.15s;
+  }
+  .day-btn:hover { border-color: var(--primary); background: #eff6ff; transform: scale(1.06); }
+  .day-btn.active { background: var(--primary); color: white; border-color: var(--primary-dark); box-shadow: 0 3px 0 #1d4ed8; }
+  .day-btn.free::after { content: "FREE"; position: absolute; top: 2px; right: 3px; font-size: 0.5rem; color: var(--secondary); font-weight: 900; }
+  .day-btn.active.free::after { color: #fef08a; }
+  .day-btn.locked { background: #f1f5f9; color: #94a3b8; }
+  .day-btn.locked::after { content: "🔒"; position: absolute; top: 2px; right: 2px; font-size: 0.62rem; }
+  .day-btn.completed { border-color: var(--secondary); background: #dcfce7; color: #065f46; }
+  .day-btn.active.completed { background: var(--secondary); color: white; box-shadow: 0 3px 0 #047857; }
+
+  .seed-card {
+    background: linear-gradient(135deg, #dcfce7 0%, #fef9c3 100%);
+    border: 3px solid #86efac; border-radius: 22px; padding: 1.15rem; text-align: center;
+    box-shadow: 0 8px 20px rgba(16, 185, 129, 0.14);
+  }
+  .seed-stage-icon { font-size: 3.1rem; line-height: 1.2; margin-bottom: 0.25rem; animation: bounceSlow 2.5s infinite ease-in-out; }
+  @keyframes bounceSlow { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+  .progress-bar-bg { background: #ffffff; height: 12px; border-radius: 999px; overflow: hidden; margin: 0.55rem 0; border: 2px solid #86efac; }
+  .progress-bar-fill { background: linear-gradient(90deg, #10b981, #fbbf24); height: 100%; border-radius: 999px; transition: width 0.4s ease; }
+
+  .lb-card {
+    background: var(--card); border-radius: 22px; border: 3px solid #fde68a;
+    padding: 1.1rem; box-shadow: 0 8px 20px rgba(245, 158, 11, 0.1);
+  }
+  .lb-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.65rem; }
+  .lb-header h3 { font-size: 1.02rem; font-weight: 900; color: #b45309; display: flex; align-items: center; gap: 0.35rem; }
+  .lb-list { display: flex; flex-direction: column; gap: 0.45rem; }
+  .lb-row {
+    display: flex; align-items: center; justify-content: space-between; padding: 0.5rem 0.7rem;
+    border-radius: 12px; background: #fffbeb; border: 1.5px solid #fef3c7; font-size: 0.85rem; font-weight: 700;
+  }
+  .lb-row.me { background: #dbeafe; border-color: #60a5fa; font-weight: 900; }
+  .lb-rank { width: 24px; font-weight: 900; text-align: center; }
+  .lb-info { flex: 1; padding: 0 0.4rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .lb-stars { font-weight: 800; color: #b45309; background: #fde68a; padding: 2px 8px; border-radius: 999px; font-size: 0.78rem; }
+
+  .main-panel { display: flex; flex-direction: column; gap: 1.35rem; }
+  .card {
+    background: var(--card); border-radius: 24px; border: 3px solid #e2e8f0;
+    padding: 1.5rem; box-shadow: 0 8px 24px rgba(0,0,0,0.05);
+  }
+  .lesson-top { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem; border-bottom: 2px dashed #e2e8f0; padding-bottom: 1rem; margin-bottom: 1rem; }
+  .tag-free { background: #dcfce7; color: #166534; padding: 0.3rem 0.75rem; border-radius: 999px; font-size: 0.78rem; font-weight: 900; border: 1.5px solid #86efac; }
+  .tag-pro { background: #fef3c7; color: #92400e; padding: 0.3rem 0.75rem; border-radius: 999px; font-size: 0.78rem; font-weight: 900; border: 1.5px solid #fcd34d; }
+
+  .hero-banner {
+    background: linear-gradient(120deg, #eff6ff 0%, #fdf2f8 50%, #fefce8 100%);
+    border: 2px solid #fbcfe8; border-radius: 18px; padding: 0.9rem 1.2rem;
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem;
+  }
+  .hero-banner-text h4 { font-size: 0.98rem; font-weight: 900; color: #be185d; }
+  .hero-banner-text p { font-size: 0.82rem; color: #475569; font-weight: 600; }
+  .hero-mascot { font-size: 2.8rem; line-height: 1; }
+
+  .voice-settings {
+    background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%);
+    border: 2px solid #93c5fd; padding: 0.8rem 1rem; border-radius: 16px;
+    font-size: 0.85rem; display: flex; flex-wrap: wrap; gap: 0.85rem; align-items: center; margin-bottom: 1.15rem;
+  }
+  .voice-settings label { display: flex; align-items: center; gap: 0.35rem; font-weight: 800; color: #1e3a8a; }
+  .voice-settings select { padding: 0.35rem 0.6rem; border-radius: 10px; border: 2px solid #93c5fd; background: white; font-weight: 700; color: #1e293b; max-width: 240px; }
+  .ai-badge {
+    background: linear-gradient(135deg, #2563eb, #10b981); color: white; font-size: 0.72rem; font-weight: 900;
+    padding: 3px 10px; border-radius: 999px; letter-spacing: 0.3px;
+  }
+  .voice-tip { width: 100%; font-size: 0.76rem; color: #334155; font-weight: 600; }
+
+  .vocab-list { display: grid; gap: 0.85rem; }
+  .vocab-item {
+    display: grid; grid-template-columns: 76px 1fr 1.35fr 1.35fr; gap: 0.85rem; align-items: center;
+    padding: 0.9rem; border: 2.5px solid #e2e8f0; border-radius: 18px;
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%); transition: 0.2s;
+  }
+  .vocab-item:hover { border-color: #60a5fa; transform: translateY(-2px); box-shadow: 0 8px 18px rgba(59, 130, 246, 0.12); }
+  @media (max-width: 820px) { .vocab-item { grid-template-columns: 1fr; } }
+
+  .v-sticker {
+    width: 68px; height: 68px; border-radius: 18px; display: flex; align-items: center; justify-content: center;
+    font-size: 2.5rem; margin: 0 auto; background: linear-gradient(135deg, #fef08a 0%, #fbcfe8 100%);
+    border: 3px solid #ffffff; box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  }
+  .v-vi { font-weight: 900; font-size: 1.05rem; color: #0f172a; }
+  .v-en { font-size: 0.86rem; font-weight: 800; color: #0284c7; margin-top: 2px; }
+  .v-lang-box { display: flex; flex-direction: column; gap: 0.28rem; padding: 0.6rem 0.75rem; border-radius: 14px; border: 1.5px solid transparent; }
+  .v-lang-box.cn-box { background: #fffbeb; border-color: #fde68a; }
+  .v-lang-box.jp-box { background: #fff1f2; border-color: #fecdd3; }
+  .v-lang-header { display: flex; justify-content: space-between; align-items: center; gap: 0.35rem; flex-wrap: wrap; }
+  .v-main-word { font-size: 1.32rem; font-weight: 900; }
+  .cn-word { color: var(--cn-color); }
+  .jp-word { color: var(--jp-color); }
+  .v-sub { font-size: 0.86rem; color: #475569; font-weight: 700; }
+  .v-pitch { font-size: 0.74rem; color: #475569; background: rgba(255,255,255,0.8); padding: 2px 7px; border-radius: 6px; display: inline-block; width: fit-content; font-weight: 600; }
+
+  .btn-group-sm { display: flex; gap: 4px; flex-wrap: wrap; }
+  .btn-speak {
+    border: 1.5px solid #cbd5e1; background: white; border-radius: 10px;
+    padding: 0.28rem 0.55rem; cursor: pointer; font-size: 0.78rem; font-weight: 800;
+    display: inline-flex; align-items: center; gap: 0.2rem; transition: 0.15s;
+  }
+  .btn-speak:hover { background: var(--primary); color: white; border-color: var(--primary); transform: scale(1.04); }
+  .btn-speak.playing { background: #10b981; color: white; border-color: #10b981; }
+  .btn-write {
+    border: 1.5px solid #a7f3d0; background: #ecfdf5; color: #047857; border-radius: 10px;
+    padding: 0.28rem 0.55rem; cursor: pointer; font-size: 0.78rem; font-weight: 800;
+    display: inline-flex; align-items: center; gap: 0.2rem; transition: 0.15s;
+  }
+  .btn-write:hover { background: #10b981; color: white; border-color: #10b981; transform: scale(1.04); }
+
+  /* ===== VIDEO HỘI THOẠI MINH HỌA ===== */
+  .dialogue-card {
+    border-color: #a5b4fc;
+    background: linear-gradient(180deg, #ffffff 0%, #eef2ff 100%);
+  }
+  .dlg-header {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.9rem;
+  }
+  .dlg-stage {
+    position: relative;
+    border-radius: 22px;
+    overflow: hidden;
+    border: 3px solid #818cf8;
+    background: linear-gradient(180deg, #bae6fd 0%, #fef9c3 68%, #bbf7d0 100%);
+    padding: 1.2rem 1.2rem 1rem;
+    box-shadow: inset 0 -10px 24px rgba(16, 185, 129, 0.18);
+  }
+  .dlg-scene-badge {
+    display: inline-flex; align-items: center; gap: 0.35rem;
+    background: rgba(255,255,255,0.92); color: #3730a3; font-weight: 900; font-size: 0.78rem;
+    padding: 0.28rem 0.8rem; border-radius: 999px; border: 1.5px solid #c7d2fe; margin-bottom: 0.85rem;
+  }
+  .dlg-actors {
+    display: grid; grid-template-columns: 110px 1fr 110px; gap: 0.75rem; align-items: flex-end; min-height: 155px;
+  }
+  @media (max-width: 640px) {
+    .dlg-actors { grid-template-columns: 1fr; text-align: center; }
+    .dlg-actor-right { order: -1; }
+  }
+  .dlg-actor {
+    text-align: center; transition: transform 0.28s ease, opacity 0.28s ease; opacity: 0.55; transform: scale(0.92);
+  }
+  .dlg-actor.speaking {
+    opacity: 1; transform: scale(1.08) translateY(-6px);
+  }
+  .dlg-avatar {
+    font-size: 3.8rem; line-height: 1.1; filter: drop-shadow(0 6px 8px rgba(0,0,0,0.15));
+  }
+  .dlg-actor.speaking .dlg-avatar {
+    animation: talkBounce 0.6s infinite alternate ease-in-out;
+  }
+  @keyframes talkBounce {
+    from { transform: translateY(0) rotate(-3deg); }
+    to { transform: translateY(-7px) rotate(3deg); }
+  }
+  .dlg-name {
+    font-size: 0.78rem; font-weight: 900; background: rgba(255,255,255,0.9);
+    display: inline-block; padding: 2px 10px; border-radius: 999px; margin-top: 0.2rem; color: #1e293b;
+  }
+  .dlg-bubble {
+    background: #ffffff; border-radius: 20px; padding: 1rem 1.2rem; border: 3px solid #6366f1;
+    box-shadow: 0 10px 22px rgba(79, 70, 229, 0.14); position: relative; min-height: 128px;
+    display: flex; flex-direction: column; justify-content: center; gap: 0.28rem;
+  }
+  .dlg-bubble .dlg-kw {
+    display: inline-block; background: #fef08a; color: #854d0e; font-size: 0.72rem; font-weight: 900;
+    padding: 2px 9px; border-radius: 999px; width: fit-content; margin-bottom: 0.15rem;
+  }
+  .dlg-main-line { font-size: 1.38rem; font-weight: 900; color: #0f172a; line-height: 1.35; }
+  .dlg-sub-line { font-size: 0.92rem; font-weight: 700; color: #4f46e5; }
+  .dlg-vi-line { font-size: 0.88rem; font-weight: 700; color: #475569; }
+  .dlg-en-line { font-size: 0.84rem; font-weight: 700; color: #0284c7; font-style: italic; }
+  .dlg-progress-track {
+    height: 8px; background: rgba(255,255,255,0.75); border-radius: 999px; overflow: hidden; margin-top: 0.95rem;
+  }
+  .dlg-progress-fill {
+    height: 100%; background: linear-gradient(90deg, #6366f1, #ec4899, #10b981); border-radius: 999px; transition: width 0.35s ease;
+  }
+  .dlg-controls {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.65rem; margin-top: 0.9rem;
+  }
+  .dlg-script-list {
+    display: grid; gap: 0.45rem; margin-top: 0.9rem; max-height: 220px; overflow-y: auto; padding-right: 4px;
+  }
+  .dlg-script-row {
+    display: flex; align-items: center; gap: 0.65rem; padding: 0.55rem 0.75rem; border-radius: 12px;
+    background: #ffffff; border: 2px solid #e2e8f0; cursor: pointer; transition: 0.15s; font-size: 0.84rem;
+  }
+  .dlg-script-row:hover { border-color: #818cf8; background: #eef2ff; }
+  .dlg-script-row.active { border-color: #4f46e5; background: #e0e7ff; box-shadow: 0 3px 10px rgba(79,70,229,0.12); }
+
+  /* Mini-game Hub */
+  .game-hub-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+  .game-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.65rem; margin-bottom: 1.25rem; }
+  @media (max-width: 680px) { .game-tabs { grid-template-columns: repeat(2, 1fr); } }
+  .game-tab {
+    padding: 0.85rem 0.6rem; border-radius: 16px; border: 2.5px solid var(--border); background: white;
+    cursor: pointer; text-align: center; transition: 0.2s; display: flex; flex-direction: column; align-items: center; gap: 0.25rem;
+  }
+  .game-tab:hover { border-color: var(--primary); transform: translateY(-2px); }
+  .game-tab.active { border-color: var(--primary); background: #eff6ff; box-shadow: 0 4px 0 #93c5fd; }
+  .game-tab .g-title { font-weight: 900; font-size: 0.9rem; }
+  .game-tab .g-star { font-size: 0.76rem; color: #b45309; font-weight: 800; background: #fef3c7; padding: 2px 9px; border-radius: 999px; }
+  .game-tab.done .g-star { background: #dcfce7; color: #166534; }
+  .game-stage {
+    background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+    border: 2px solid #cbd5e1; border-radius: 18px; padding: 1.5rem; min-height: 320px;
+  }
+
+  .quiz-options { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 1rem; }
+  @media (max-width: 600px) { .quiz-options { grid-template-columns: 1fr; } }
+  .quiz-opt {
+    padding: 0.95rem; border: 2.5px solid #cbd5e1; background: white; border-radius: 14px;
+    font-weight: 800; font-size: 0.95rem; cursor: pointer; text-align: left; transition: 0.15s;
+  }
+  .quiz-opt:hover { border-color: var(--primary); background: #eff6ff; }
+  .quiz-opt.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+  .quiz-opt.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+
+  .flashcard-wrap { perspective: 1000px; width: 100%; max-width: 460px; height: 280px; margin: 0 auto 1rem; cursor: pointer; }
+  .flashcard-inner { position: relative; width: 100%; height: 100%; text-align: center; transition: transform 0.6s; transform-style: preserve-3d; }
+  .flashcard-wrap.flipped .flashcard-inner { transform: rotateY(180deg); }
+  .fc-front, .fc-back {
+    position: absolute; width: 100%; height: 100%; -webkit-backface-visibility: hidden; backface-visibility: hidden;
+    border-radius: 22px; border: 3px solid #93c5fd; background: white; padding: 1.4rem;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    box-shadow: 0 10px 24px rgba(37, 99, 235, 0.12);
+  }
+  .fc-back { transform: rotateY(180deg); background: #fffdf5; justify-content: space-between; border-color: #fcd34d; }
+  .fc-controls { display: flex; justify-content: center; align-items: center; gap: 0.85rem; flex-wrap: wrap; }
+
+  .dict-box, .speech-box { max-width: 540px; margin: 0 auto; text-align: center; }
+  .dict-input { width: 100%; padding: 0.85rem; font-size: 1.05rem; border: 2.5px solid #cbd5e1; border-radius: 14px; margin: 0.75rem 0; text-align: center; font-weight: 700; }
+  .dict-input:focus { outline: none; border-color: var(--primary); }
+  .mic-btn {
+    width: 80px; height: 80px; border-radius: 50%; border: none; background: linear-gradient(135deg, #3b82f6, #10b981); color: white;
+    font-size: 2.2rem; cursor: pointer; margin: 1rem auto; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 8px 20px rgba(37,99,235,0.35); transition: 0.2s;
+  }
+  .mic-btn.recording { background: #dc2626; animation: pulse 1.2s infinite; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(220,38,38,0.6); } 70% { box-shadow: 0 0 0 18px rgba(220,38,38,0); } 100% { box-shadow: 0 0 0 0 rgba(220,38,38,0); } }
+
+  .btn-action {
+    background: var(--primary); color: white; border: none; padding: 0.62rem 1.2rem; border-radius: 12px;
+    font-weight: 800; cursor: pointer; font-size: 0.9rem; text-decoration: none; display: inline-flex; align-items: center; gap: 0.35rem;
+    box-shadow: 0 3px 0 #1d4ed8; transition: 0.15s;
+  }
+  .btn-action:hover { background: var(--primary-dark); transform: translateY(-1px); }
+  .btn-outline {
+    background: white; color: var(--text); border: 2px solid #cbd5e1; padding: 0.55rem 1rem; border-radius: 12px;
+    font-weight: 800; cursor: pointer; font-size: 0.88rem; transition: 0.15s;
+  }
+  .btn-outline:hover { border-color: var(--primary); background: #eff6ff; }
+  .lang-switch { display: inline-flex; background: #e2e8f0; border-radius: 999px; padding: 4px; margin-bottom: 0.75rem; }
+  .lang-pill { border: none; padding: 0.38rem 0.95rem; border-radius: 999px; font-weight: 800; font-size: 0.85rem; cursor: pointer; background: transparent; }
+  .lang-pill.active { background: white; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+  .lock-screen { text-align: center; padding: 3rem 1.5rem; }
+
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(15,23,42,0.62); backdrop-filter: blur(5px);
+    display: none; align-items: center; justify-content: center; z-index: 999; padding: 1rem; overflow-y: auto;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    background: white; border-radius: 24px; max-width: 620px; width: 100%; padding: 1.75rem;
+    box-shadow: 0 24px 48px rgba(0,0,0,0.25); position: relative; animation: popIn 0.22s ease-out; max-height: 92vh; overflow-y: auto;
+    border: 3px solid #bfdbfe;
+  }
+  @keyframes popIn { from { transform: scale(0.92); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .modal-close {
+    position: absolute; top: 1rem; right: 1rem; border: none; background: #f1f5f9;
+    width: 34px; height: 34px; border-radius: 50%; font-weight: 900; cursor: pointer; font-size: 1rem;
+  }
+  .modal-close:hover { background: #fee2e2; color: #dc2626; }
+  .form-group { margin-bottom: 0.85rem; text-align: left; }
+  .form-group label { display: block; font-size: 0.84rem; font-weight: 800; margin-bottom: 0.3rem; }
+  .form-group input { width: 100%; padding: 0.65rem 0.85rem; border: 2px solid #cbd5e1; border-radius: 12px; font-size: 0.94rem; }
+  .form-group input:focus { outline: none; border-color: var(--primary); }
+
+  .hanzi-grid-box {
+    width: 248px; height: 248px; margin: 0 auto; border-radius: 20px;
+    border: 4px solid #fbbf24; background-color: #fffdf5;
+    background-image:
+      linear-gradient(to right, rgba(245, 158, 11, 0.22) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(245, 158, 11, 0.22) 1px, transparent 1px);
+    background-size: 124px 124px;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: inset 0 2px 10px rgba(245, 158, 11, 0.12);
+  }
+  .hanzi-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin: 0.85rem 0; }
+  .hanzi-tab-btn {
+    width: 44px; height: 44px; border-radius: 12px; font-size: 1.35rem; font-weight: 900;
+    border: 2px solid #cbd5e1; background: #f8fafc; cursor: pointer; transition: 0.15s;
+  }
+  .hanzi-tab-btn.active { background: #10b981; color: white; border-color: #059669; box-shadow: 0 3px 0 #047857; }
+
+  .passport-banner {
+    background: linear-gradient(135deg, #2563eb, #10b981); color: white; border-radius: 16px; padding: 1.15rem;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem;
+  }
+  .badge-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.65rem; margin: 0.85rem 0 1.25rem; }
+  @media (max-width: 540px) { .badge-grid { grid-template-columns: repeat(2, 1fr); } }
+  .ach-badge {
+    border: 2px solid var(--border); border-radius: 14px; padding: 0.75rem 0.5rem; text-align: center;
+    background: #f8fafc; opacity: 0.48; filter: grayscale(1); transition: 0.2s;
+  }
+  .ach-badge.unlocked {
+    opacity: 1; filter: none; background: #fffbeb; border-color: #fcd34d; box-shadow: 0 3px 10px rgba(245,158,11,0.16);
+  }
+  .ach-badge .b-icon { font-size: 1.9rem; margin-bottom: 0.2rem; }
+  .ach-badge .b-name { font-weight: 800; font-size: 0.82rem; }
+  .ach-badge .b-desc { font-size: 0.72rem; color: var(--muted); }
+  .cert-box {
+    border: 6px double #d97706; border-radius: 16px; padding: 1.25rem; text-align: center;
+    background: radial-gradient(circle at top, #fffbeb 0%, #ffffff 70%); margin-top: 0.75rem;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <h1>🌱 LittleSeed • 90 Ngày Song Ngữ Nhật 🇯🇵 - Trung 🇨🇳</h1>
+    <p>Học vui cùng Sticker • Video hội thoại minh họa • Hoạt hình viết chữ Hán</p>
+    <span class="en-sub">Fun learning with Stickers • Animated Dialogues • Hanzi Stroke Writing</span>
+  </div>
+  <div class="stats-bar">
+    <div class="badge-stat" onclick="openPassportModal()" title="Xem Hộ chiếu thành tích">
+      <span id="rankIconHeader">🌱</span> <span id="userNameDisplay">Bé Hạt Mầm</span>
+    </div>
+    <div class="badge-stat" onclick="openPassportModal()">⭐ <span id="totalStars">0</span> Sao</div>
+    <div class="badge-stat" onclick="openPassportModal()">🔥 <span id="streakCount">1</span> ngày</div>
+    <button class="btn-trophy" onclick="openPassportModal()">🏆 Giấy khen</button>
+    <button class="btn-gift" onclick="openRegisterModal()">📝 Ghi danh</button>
+    <button class="btn-vip" id="unlockAllBtn" onclick="toggleProUnlock()">🔓 Mở khóa 90 Ngày</button>
+  </div>
+</header>
+
+<div class="container">
+  <div class="sidebar-col">
+    <div class="seed-card">
+      <div class="seed-stage-icon" id="seedIcon">🌱</div>
+      <div style="font-weight:900;font-size:1rem;color:#065f46;" id="seedTitle">Cấp 1: Hạt Mầm Nhỏ</div>
+      <div style="font-size:0.8rem;color:#047857;font-weight:700;" id="seedNextHint">Tích lũy 51 Sao để lên cấp Chồi Non!</div>
+      <div class="progress-bar-bg"><div class="progress-bar-fill" id="seedProgressBar" style="width: 10%;"></div></div>
+      <div style="font-size:0.78rem;color:#065f46;font-weight:800;">Hoàn thành / Completed: <span id="completedDays">0</span>/90 ngày</div>
+    </div>
+
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2>🗺️ Lộ trình 90 Ngày <span class="en-sub">90-Day Roadmap</span></h2>
+        <div class="filter-tabs">
+          <button class="filter-btn active" onclick="filterDays('all', this)">Tất cả</button>
+          <button class="filter-btn" onclick="filterDays('free', this)">Free (1-30)</button>
+          <button class="filter-btn" onclick="filterDays('pro', this)">Pro (31-90)</button>
+        </div>
+      </div>
+      <div class="day-grid" id="dayGrid"></div>
+    </aside>
+
+    <div class="lb-card">
+      <div class="lb-header">
+        <h3>🏅 Bảng Vàng Chăm Chỉ</h3>
+        <button onclick="openRegisterModal()" style="border:none;background:#fde68a;color:#92400e;font-size:0.72rem;font-weight:900;padding:3px 9px;border-radius:999px;cursor:pointer;">+ Ghi danh</button>
+      </div>
+      <p style="font-size:0.75rem;color:var(--muted);margin-bottom:0.6rem;font-weight:600;">Top các bạn nhỏ tích cực tuần này:<span class="en-sub">Top active learners this week</span></p>
+      <div class="lb-list" id="leaderboardList"></div>
+    </div>
+  </div>
+
+  <main class="main-panel" id="mainPanel"></main>
+</div>
+
+<!-- MODAL 1: HỒ SƠ BÉ + LINK GOOGLE FORM -->
+<div class="modal-backdrop" id="registerModal">
+  <div class="modal-box" style="max-width:490px;">
+    <button class="modal-close" onclick="closeRegisterModal()">✕</button>
+    <div style="font-size:2.4rem;margin-bottom:0.2rem;">🌱✨</div>
+    <h3 style="font-size:1.25rem;font-weight:900;margin-bottom:0.3rem;">Ghi Danh Bảng Vàng & Nhận Quà</h3>
+    <p style="font-size:0.85rem;color:var(--muted);margin-bottom:0.9rem;">
+      Bước 1: Nhập tên bé để hiện lên <strong>Giấy Khen & Bảng Vàng</strong> ngay trên web.<br>
+      Bước 2: Bấm nút <strong>Gửi thông tin qua Google Form</strong> để lưu hồ sơ với LittleSeed.
+    </p>
+    <div style="background:#eff6ff;border:2px solid #bfdbfe;color:#1e40af;padding:0.6rem 0.85rem;border-radius:12px;font-size:0.84rem;margin-bottom:0.9rem;font-weight:800;" id="modalProgressSummary">
+      📊 Thành tích hiện tại: 0 Sao • 0/90 ngày
+    </div>
+    <form id="directRegisterForm" onsubmit="handleDirectSubmit(event)">
+      <div class="form-group">
+        <label>Tên bé hoặc Người học (In lên Giấy khen & Bảng vàng) *</label>
+        <input type="text" id="inpLearnerName" required placeholder="Ví dụ: Bé Minh Anh (7 tuổi)">
+      </div>
+      <div class="form-group">
+        <label>Ghi chú / Mục tiêu học tập</label>
+        <input type="text" id="inpLearnerGoal" placeholder="Ví dụ: Luyện nói song ngữ Nhật - Trung mỗi tối">
+      </div>
+      <button type="submit" id="btnSubmitDirect" class="btn-action" style="width:100%;justify-content:center;padding:0.75rem;font-size:0.94rem;">
+        💾 1. Lưu Tên Bé Lên Giấy Khen & Bảng Vàng
+      </button>
+      <div id="submitStatusMsg" style="margin-top:0.55rem;font-size:0.84rem;text-align:center;font-weight:800;"></div>
+    </form>
+    <hr style="border:0;border-top:2px dashed var(--border);margin:1rem 0;">
+    <div style="text-align:center;">
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSfS734tkLD7wjcEs4WRO6Ju2vz4CucooprHfrOjjOFxxWk4ZA/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="btn-gift" style="width:100%;justify-content:center;padding:0.75rem;font-size:0.94rem;">
+        📋 2. Mở Google Form Đăng Ký Chính Thức ↗
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL 2: HỘ CHIẾU THÀNH TÍCH & GIẤY KHEN -->
+<div class="modal-backdrop" id="passportModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closePassportModal()">✕</button>
+    <h3 style="font-size:1.25rem;font-weight:900;margin-bottom:0.75rem;">🏆 Hộ Chiếu Thành Tích & Huy Hiệu Của Bé</h3>
+    <div class="passport-banner">
+      <div>
+        <div style="font-size:0.8rem;opacity:0.9;font-weight:700;">HỌC VIÊN LITTLESEED</div>
+        <div style="font-size:1.3rem;font-weight:900;" id="passName">Bé Hạt Mầm</div>
+        <div style="font-size:0.85rem;margin-top:2px;font-weight:700;" id="passRank">Danh hiệu: 🌱 Hạt Mầm Nhỏ</div>
+      </div>
+      <div style="text-align:right;">
+        <div style="font-size:1.45rem;font-weight:900;">⭐ <span id="passStars">0</span> Sao</div>
+        <div style="font-size:0.82rem;font-weight:700;">🔥 Chuỗi học: <span id="passStreak">1</span> ngày</div>
+      </div>
+    </div>
+    <div style="font-weight:900;font-size:0.94rem;">🎖️ Bộ Sưu Tập Huy Hiệu</div>
+    <div class="badge-grid" id="badgeGrid"></div>
+    <div style="font-weight:900;font-size:0.94rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
+      <span>📜 Giấy Khen Điện Tử Cá Nhân</span>
+      <div style="display:flex;gap:0.4rem;">
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSfS734tkLD7wjcEs4WRO6Ju2vz4CucooprHfrOjjOFxxWk4ZA/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="btn-gift" style="padding:0.4rem 0.85rem;font-size:0.8rem;">📋 Gửi Form</a>
+        <button class="btn-action" style="padding:0.4rem 0.85rem;font-size:0.8rem;" onclick="downloadCertificatePNG()">📸 Tải Giấy Khen</button>
+      </div>
+    </div>
+    <div class="cert-box" id="certPreview">
+      <div style="font-size:0.75rem;letter-spacing:1.5px;color:#b45309;font-weight:900;">CỘNG ĐỒNG HỌC SONG NGỮ LITTLESEED</div>
+      <h4 style="font-size:1.35rem;color:#1e3a8a;margin:0.25rem 0;font-weight:900;">GIẤY KHEN CHĂM CHỈ</h4>
+      <p style="font-size:0.82rem;color:var(--muted);">Chứng nhận bạn nhỏ / học viên:</p>
+      <div style="font-size:1.4rem;font-weight:900;color:#d97706;margin:0.2rem 0;" id="certStudentName">Bé Hạt Mầm</div>
+      <p style="font-size:0.84rem;font-weight:700;" id="certDetailText">Đã tích lũy xuất sắc 0 Sao và hoàn thành 0 bài học Song ngữ Nhật - Trung.</p>
+      <div style="font-size:0.75rem;color:var(--muted);margin-top:0.5rem;">🌱 Gieo mầm ngôn ngữ mỗi ngày • littleseed-jp-cn.github.io</div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL 3: ANIMATION CÁCH VIẾT CHỮ HÁN -->
+<div class="modal-backdrop" id="hanziModal">
+  <div class="modal-box" style="max-width:440px;text-align:center;">
+    <button class="modal-close" onclick="closeHanziModal()">✕</button>
+    <div style="font-size:0.8rem;font-weight:900;color:#059669;background:#dcfce7;display:inline-block;padding:3px 12px;border-radius:999px;margin-bottom:0.35rem;" id="hanziLangBadge">
+      ✍️ HỌC VIẾT CHỮ HÁN
+    </div>
+    <h3 id="hanziModalTitle" style="font-size:1.6rem;font-weight:900;color:#0f172a;">你好</h3>
+    <p id="hanziModalSub" style="font-size:0.9rem;color:#475569;font-weight:700;margin-bottom:0.25rem;">nǐ hǎo • Xin chào</p>
+    <div id="hanziCharTabs" class="hanzi-tabs"></div>
+    <div class="hanzi-grid-box" id="hanziWriterTarget"></div>
+    <p id="hanziStatus" style="font-size:0.84rem;color:#475569;font-weight:700;margin:0.75rem 0;">
+      Bấm "Xem nét" hoặc "Bé tập viết" để luyện nhé!
+    </p>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.5rem;">
+      <button class="btn-action" style="justify-content:center;font-size:0.82rem;padding:0.6rem 0.4rem;" onclick="animateCurrentHanzi()">▶ Xem nét</button>
+      <button class="btn-gift" style="justify-content:center;font-size:0.82rem;padding:0.6rem 0.4rem;" onclick="quizCurrentHanzi()">✏️ Bé tập viết</button>
+      <button class="btn-vip" style="justify-content:center;font-size:0.82rem;padding:0.6rem 0.4rem;" onclick="speakCurrentHanziWord()">🔊 Nghe đọc</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const GOOGLE_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSfS734tkLD7wjcEs4WRO6Ju2vz4CucooprHfrOjjOFxxWk4ZA/viewform?usp=header";
+
+const DEFAULT_LEADERBOARD = [
+  { name: "Bé Bảo Ngọc (8 tuổi)", stars: 195, days: 12 },
+  { name: "Minh Khôi & Mẹ", stars: 162, days: 10 },
+  { name: "Bé Gia Hân (6 tuổi)", stars: 128, days: 8 },
+  { name: "Tuấn Kiệt (Lớp 2)", stars: 94, days: 6 },
+  { name: "Bé Thảo Nhi", stars: 72, days: 5 }
+];
+
+const TOPICS = [
+  { title: "Ngày 1: Chào hỏi & Làm quen cơ bản", desc: "Mẫu câu chào hỏi tự nhiên chuẩn Tokyo & Bắc Kinh", enDesc: "Basic greetings & introductions in Japanese and Chinese", words: [
+    { e:"👋", vi:"Xin chào", en:"Hello / Hi", cn:"你好", py:"nǐ hǎo", cnNote:"Biến điệu: ní hǎo", jp:"こんにちは", rm:"konnichiwa", jpPitch:"[0] Ngang bằng" },
+    { e:"🌅", vi:"Chào buổi sáng", en:"Good morning", cn:"早上好", py:"zǎoshang hǎo", cnNote:"Thanh 3 + nhẹ + 3", jp:"おはようございます", rm:"ohayō gozaimasu", jpPitch:"[0] Lịch sự chuẩn" },
+    { e:"🌙", vi:"Chào buổi tối", en:"Good evening", cn:"晚上好", py:"wǎnshang hǎo", cnNote:"wǎn hạ thấp giọng", jp:"こんばんは", rm:"konbanwa", jpPitch:"[0] Ngang bằng" },
+    { e:"🙏", vi:"Cảm ơn nhiều", en:"Thank you very much", cn:"非常感谢", py:"fēicháng gǎnxiè", cnNote:"fēi cao ngang thanh 1", jp:"ありがとうございます", rm:"arigatō gozaimasu", jpPitch:"[2] Nhấn ở ga" },
+    { e:"🙇", vi:"Xin lỗi / Làm phiền", en:"Excuse me / Sorry", cn:"不好意思", py:"bù hǎoyìsi", cnNote:"bù đổi thành bú", jp:"すみません", rm:"sumimasen", jpPitch:"[4] Nhấn ở se" },
+    { e:"🤝", vi:"Rất vui được gặp bạn", en:"Nice to meet you", cn:"很高兴认识你", py:"hěn gāoxìng rènshi nǐ", cnNote:"hěn biến thành hén", jp:"はじめまして", rm:"hajimemashite", jpPitch:"[4] Nhấn ở ma" },
+    { e:"👋", vi:"Tạm biệt", en:"Goodbye", cn:"再见", py:"zàijiàn", cnNote:"Hai thanh 4 dứt khoát", jp:"さようなら", rm:"sayōnara", jpPitch:"[0] Nhẹ nhàng" },
+    { e:"😴", vi:"Chúc ngủ ngon", en:"Good night", cn:"晚安", py:"wǎn'ān", cnNote:"ān cao ngang", jp:"おやすみなさい", rm:"oyasuminasai", jpPitch:"[6] Nhấn ở sa" },
+    { e:"👍", vi:"Không có gì", en:"You're welcome", cn:"不客气", py:"bú kèqi", cnNote:"kè thanh 4 ngắn", jp:"どういたしまして", rm:"dō itashimashite", jpPitch:"[0] Trôi chảy" },
+    { e:"🙌", vi:"Nhờ bạn giúp đỡ", en:"Please take care of me", cn:"请多关照", py:"qǐng duō guānzhào", cnNote:"guānzhào rõ âm", jp:"よろしくお願いします", rm:"yoroshiku onegai shimasu", jpPitch:"[0] Chuẩn công sở" }
+  ]},
+  { title: "Ngày 2: Giới thiệu bản thân & Quốc tịch", desc: "Nói tên, nghề nghiệp và quê hương", enDesc: "Self-introduction, jobs & nationalities", words: [
+    { e:"🙋", vi:"Tôi / Mình", en:"I / Me", cn:"我", py:"wǒ", cnNote:"Thanh 3 trầm sâu", jp:"私", rm:"watashi", jpPitch:"[0] Ngang bằng" },
+    { e:"📛", vi:"Tên", en:"Name", cn:"名字", py:"míngzi", cnNote:"zi đọc thanh nhẹ", jp:"名前", rm:"namae", jpPitch:"[0] Ngang bằng" },
+    { e:"🇻🇳", vi:"Việt Nam", en:"Vietnam", cn:"越南", py:"Yuènán", cnNote:"Yuè dứt khoát, nán lên", jp:"ベトナム", rm:"Betonamu", jpPitch:"[0] Ngang bằng" },
+    { e:"🇯🇵", vi:"Nhật Bản", en:"Japan", cn:"日本", py:"Rìběn", cnNote:"Rì uốn lưỡi thanh 4", jp:"日本", rm:"Nihon", jpPitch:"[2] Nhấn ở ho" },
+    { e:"🇨🇳", vi:"Trung Quốc", en:"China", cn:"中国", py:"Zhōngguó", cnNote:"Zhōng cao, guó lên", jp:"中国", rm:"Chūgoku", jpPitch:"[1] Nhấn âm đầu" },
+    { e:"💼", vi:"Nhân viên công ty", en:"Office worker", cn:"公司职员", py:"gōngsī zhíyuán", cnNote:"gōngsī đều thanh 1", jp:"会社員", rm:"kaishain", jpPitch:"[3] Nhấn ở sha" },
+    { e:"🎓", vi:"Du học sinh", en:"International student", cn:"留学生", py:"liúxuéshēng", cnNote:"shēng cao ngang", jp:"留学生", rm:"ryūgakusei", jpPitch:"[4] Nhấn ở ku" },
+    { e:"🏠", vi:"Sống ở...", en:"Live in...", cn:"住在", py:"zhù zài", cnNote:"Hai thanh 4 liên tiếp", jp:"住んでいます", rm:"sunde imasu", jpPitch:"[1] Nhấn su" },
+    { e:"🗣️", vi:"Biết nói tiếng...", en:"Can speak...", cn:"会说", py:"huì shuō", cnNote:"shuō tròn môi", jp:"話せます", rm:"hanasemasu", jpPitch:"[4] Nhấn se" },
+    { e:"✨", vi:"Sở thích", en:"Hobby", cn:"爱好", py:"àihào", cnNote:"Hai thanh 4 rõ nét", jp:"趣味", rm:"shumi", jpPitch:"[1] Nhấn shu" }
+  ]},
+  { title: "Ngày 3: Số đếm & Tiền tệ cơ bản", desc: "Đếm số và hỏi giá tiền khi mua sắm", enDesc: "Numbers, currency & asking for prices", words: [
+    { e:"1️⃣", vi:"Một / Số 1", en:"One / Number 1", cn:"一", py:"yī", cnNote:"Đứng lẻ đọc thanh 1", jp:"いち", rm:"ichi", jpPitch:"[2] Nhấn chi" },
+    { e:"🔟", vi:"Mười / Số 10", en:"Ten / Number 10", cn:"十", py:"shí", cnNote:"Uốn lưỡi thanh 2", jp:"じゅう", rm:"jū", jpPitch:"[1] Nhấn đầu" },
+    { e:"💯", vi:"Một trăm", en:"One hundred", cn:"一百", py:"yì bǎi", cnNote:"yī biến thành yì", jp:"ひゃく", rm:"hyaku", jpPitch:"[2] Nhấn ku" },
+    { e:"💰", vi:"Một nghìn", en:"One thousand", cn:"一千", py:"yì qiān", cnNote:"qiān bật hơi nhẹ", jp:"せん", rm:"sen", jpPitch:"[1] Nhấn se" },
+    { e:"🏦", vi:"Một vạn (10.000)", en:"Ten thousand", cn:"一万", py:"yí wàn", cnNote:"yī biến thành yí", jp:"いちまん", rm:"ichiman", jpPitch:"[3] Nhấn ma" },
+    { e:"🏷️", vi:"Bao nhiêu tiền?", en:"How much is it?", cn:"多少钱", py:"duōshao qián", cnNote:"shao đọc thanh nhẹ", jp:"いくらですか", rm:"ikura desu ka", jpPitch:"[1] Nhấn i" },
+    { e:"💴", vi:"Yên Nhật", en:"Japanese Yen", cn:"日元", py:"Rìyuán", cnNote:"yuán tròn môi", jp:"円", rm:"en", jpPitch:"[1] Nhấn e" },
+    { e:"🧧", vi:"Nhân dân tệ", en:"Chinese Yuan (RMB)", cn:"人民币", py:"Rénmínbì", cnNote:"bì dứt khoát", jp:"人民元", rm:"jinmingen", jpPitch:"[3] Nhấn mi" },
+    { e:"💸", vi:"Đắt quá", en:"Too expensive", cn:"太贵了", py:"tài guì le", cnNote:"le thanh nhẹ", jp:"高すぎます", rm:"takasugimasu", jpPitch:"[5] Nhấn gi" },
+    { e:"📉", vi:"Giảm giá một chút", en:"A little cheaper, please", cn:"便宜一点", py:"piányi yìdiǎn", cnNote:"piányi lên rồi nhẹ", jp:"安くしてください", rm:"yasuku shite kudasai", jpPitch:"[1] Nhấn ya" }
+  ]},
+  { title: "Ngày 4: Thời gian & Lịch trình", desc: "Hỏi giờ, hôm nay, ngày mai, cuối tuần", enDesc: "Telling time, days & schedules", words: [
+    { e:"⏰", vi:"Mấy giờ rồi?", en:"What time is it?", cn:"几点了", py:"jǐ diǎn le", cnNote:"jǐ biến thành jí", jp:"何時ですか", rm:"nanji desu ka", jpPitch:"[1] Nhấn nan" },
+    { e:"📅", vi:"Hôm nay", en:"Today", cn:"今天", py:"jīntiān", cnNote:"Hai thanh 1 cao đều", jp:"今日", rm:"kyō", jpPitch:"[1] Trường âm rõ" },
+    { e:"🌅", vi:"Ngày mai", en:"Tomorrow", cn:"明天", py:"míngtiān", cnNote:"míng lên, tiān ngang", jp:"明日", rm:"ashita", jpPitch:"[0] Ngang bằng" },
+    { e:"⏪", vi:"Hôm qua", en:"Yesterday", cn:"昨天", py:"zuótiān", cnNote:"zuó thanh 2", jp:"昨日", rm:"kinō", jpPitch:"[2] Nhấn nō" },
+    { e:"🎉", vi:"Cuối tuần", en:"Weekend", cn:"周末", py:"zhōumò", cnNote:"mò thanh 4", jp:"週末", rm:"shūmatsu", jpPitch:"[0] Ngang bằng" },
+    { e:"☀️", vi:"Buổi sáng (AM)", en:"Morning (AM)", cn:"上午", py:"shàngwǔ", cnNote:"shàng 4, wǔ 3", jp:"午前", rm:"gozen", jpPitch:"[1] Nhấn go" },
+    { e:"🌤️", vi:"Buổi chiều (PM)", en:"Afternoon (PM)", cn:"下午", py:"xiàwǔ", cnNote:"xià thanh 4", jp:"午後", rm:"gogo", jpPitch:"[1] Nhấn go đầu" },
+    { e:"⏱️", vi:"Phút", en:"Minute", cn:"分钟", py:"fēnzhōng", cnNote:"Hai thanh 1", jp:"分", rm:"fun / pun", jpPitch:"[1] Biến âm theo số" },
+    { e:"⏳", vi:"Bây giờ", en:"Now", cn:"现在", py:"xiànzài", cnNote:"Hai thanh 4", jp:"今", rm:"ima", jpPitch:"[1] Nhấn i" },
+    { e:"🗓️", vi:"Lịch hẹn", en:"Reservation / Appointment", cn:"预约", py:"yùyuē", cnNote:"yù 4, yuē 1", jp:"予約", rm:"yoyaku", jpPitch:"[0] Ngang bằng" }
+  ]},
+  { title: "Ngày 5: Ẩm thực & Gọi món tại nhà hàng", desc: "Đặt bàn, gọi món và thanh toán", enDesc: "Food, ordering at a restaurant & paying the bill", words: [
+    { e:"🍜", vi:"Ăn cơm", en:"Eat a meal", cn:"吃饭", py:"chīfàn", cnNote:"chī 1, fàn 4", jp:"ご飯を食べます", rm:"gohan o tabemasu", jpPitch:"[1]+[3]" },
+    { e:"🍵", vi:"Uống nước / trà", en:"Drink tea", cn:"喝茶", py:"hē chá", cnNote:"hē thanh 1", jp:"お茶を飲みます", rm:"ocha o nomimasu", jpPitch:"[0]+[3]" },
+    { e:"😋", vi:"Ngon quá!", en:"So delicious!", cn:"真好吃", py:"zhēn hǎochī", cnNote:"zhēn cao ngang", jp:"おいしいです", rm:"oishii desu", jpPitch:"[0] Kéo dài i" },
+    { e:"📜", vi:"Thực đơn (Menu)", en:"Menu", cn:"菜单", py:"càidān", cnNote:"cài bật hơi thanh 4", jp:"メニュー", rm:"menyū", jpPitch:"[1] Nhấn me" },
+    { e:"🌶️", vi:"Không ăn cay", en:"No spicy, please", cn:"不要辣", py:"bú yào là", cnNote:"bù biến thành bú", jp:"辛くしないでください", rm:"karaku shinaide kudasai", jpPitch:"[1] Nhấn ka" },
+    { e:"🥢", vi:"Đũa", en:"Chopsticks", cn:"筷子", py:"kuàizi", cnNote:"zi thanh nhẹ", jp:"お箸", rm:"ohashi", jpPitch:"[2] Nhấn ha" },
+    { e:"💧", vi:"Nước lọc", en:"Water", cn:"白开水", py:"báikāishuǐ", cnNote:"shuǐ trầm sâu", jp:"お水", rm:"omizu", jpPitch:"[0] Ngang bằng" },
+    { e:"🧾", vi:"Tính tiền", en:"Check / Bill, please", cn:"买单 / 结账", py:"mǎidān / jiézhàng", cnNote:"mǎi thanh 3", jp:"お会計お願いします", rm:"okaikei onegai shimasu", jpPitch:"[0] Chuẩn quán ăn" },
+    { e:"🍱", vi:"Mang về (Takeout)", en:"Takeout / To go", cn:"打包", py:"dǎbāo", cnNote:"dǎ trầm, bāo cao", jp:"持ち帰り", rm:"mochikaeri", jpPitch:"[0] Ngang bằng" },
+    { e:"🥂", vi:"Cạn ly!", en:"Cheers!", cn:"干杯", py:"gānbēi", cnNote:"Hai thanh 1", jp:"乾杯", rm:"kanpai", jpPitch:"[0] Vui tươi" }
+  ]}
+];
+
+const EXTRA_THEMES = [
+  "Di chuyển & Tàu điện", "Mua sắm & Siêu thị", "Thời tiết & Bốn mùa", "Gia đình & Người thân", "Sức khỏe & Bệnh viện",
+  "Công việc văn phòng", "Họp hành & Báo cáo", "Email & Điện thoại", "Du lịch & Khách sạn", "Sân bay & Hải quan",
+  "Cảm xúc & Tính cách", "Nhà cửa & Nội thất", "Nấu ăn & Nguyên liệu", "Thể thao & Sức khỏe", "Công nghệ & Mạng xã hội",
+  "Ngân hàng & Tài chính", "Bưu điện & Chuyển phát", "Thủ tục hành chính", "Học tập & Thi cử", "Văn hóa & Lễ hội",
+  "Kinh doanh & Đàm phán", "Chăm sóc khách hàng", "Tuyển dụng & Phỏng vấn", "Y tế & Điều dưỡng", "AI & Chuyển đổi số"
+];
+
+const DIALOGUE_SCRIPTS = {
+  1: {
+    scene: "🏫 Sân trường buổi sáng / Morning schoolyard",
+    lines: [
+      { who: "L", kw: "Chào buổi sáng", cn: "早上好！你好！", py: "Zǎoshang hǎo! Nǐ hǎo!", jp: "おはようございます！こんにちは！", rm: "Ohayō gozaimasu! Konnichiwa!", vi: "Chào buổi sáng! Xin chào bạn!", en: "Good morning! Hello!" },
+      { who: "R", kw: "Rất vui được gặp bạn", cn: "很高兴认识你！", py: "Hěn gāoxìng rènshi nǐ!", jp: "はじめまして！", rm: "Hajimemashite!", vi: "Rất vui được làm quen với bạn!", en: "Nice to meet you!" },
+      { who: "L", kw: "Nhờ bạn giúp đỡ", cn: "请多关照！", py: "Qǐng duō guānzhào!", jp: "よろしくお願いします！", rm: "Yoroshiku onegai shimasu!", vi: "Mong bạn giúp đỡ mình nhiều nhé!", en: "Please take good care of me!" },
+      { who: "R", kw: "Cảm ơn / Không có gì", cn: "非常感谢！不客气！", py: "Fēicháng gǎnxiè! Bú kèqi!", jp: "ありがとうございます！どういたしまして！", rm: "Arigatō gozaimasu! Dō itashimashite!", vi: "Cảm ơn nhiều! Không có gì đâu!", en: "Thank you very much! You're welcome!" },
+      { who: "L", kw: "Tạm biệt", cn: "再见！晚安！", py: "Zàijiàn! Wǎn'ān!", jp: "さようなら！おやすみなさい！", rm: "Sayōnara! Oyasuminasai!", vi: "Tạm biệt! Chúc ngủ ngon nhé!", en: "Goodbye! Good night!" }
+    ]
+  },
+  2: {
+    scene: "🎒 Lớp học quốc tế / International classroom",
+    lines: [
+      { who: "L", kw: "Tôi / Tên / Việt Nam", cn: "我叫小安，我是越南人。", py: "Wǒ jiào Xiǎo Ān, wǒ shì Yuènán rén.", jp: "私の名前はアンです。ベトナム出身です。", rm: "Watashi no namae wa An desu. Betonamu shusshin desu.", vi: "Mình tên là An, mình đến từ Việt Nam.", en: "My name is An, and I am from Vietnam." },
+      { who: "R", kw: "Nhật Bản / Trung Quốc", cn: "我会说日语和中文！", py: "Wǒ huì shuō Rìyǔ hé Zhōngwén!", jp: "日本語と中国語が話せます！", rm: "Nihongo to Chūgokugo ga hanasemasu!", vi: "Mình biết nói tiếng Nhật và tiếng Trung!", en: "I can speak Japanese and Chinese!" },
+      { who: "L", kw: "Du học sinh", cn: "你是留学生吗？", py: "Nǐ shì liúxuéshēng ma?", jp: "留学生ですか？", rm: "Ryūgakusei desu ka?", vi: "Bạn là du học sinh à?", en: "Are you an international student?" },
+      { who: "R", kw: "Nhân viên / Sở thích", cn: "我是公司职员，我的爱好是看书。", py: "Wǒ shì gōngsī zhíyuán, wǒ de àihào shì kànshū.", jp: "会社員です。趣味は読書です。", rm: "Kaishain desu. Shumi wa dokusho desu.", vi: "Mình là nhân viên công ty, sở thích là đọc sách.", en: "I am an office worker, and my hobby is reading." }
+    ]
+  },
+  3: {
+    scene: "🛍️ Cửa hàng đồ chơi / Toy store",
+    lines: [
+      { who: "L", kw: "Bao nhiêu tiền?", cn: "请问，这个多少钱？", py: "Qǐngwèn, zhège duōshao qián?", jp: "すみません、これはいくらですか？", rm: "Sumimasen, kore wa ikura desu ka?", vi: "Cho hỏi, món này bao nhiêu tiền vậy?", en: "Excuse me, how much is this?" },
+      { who: "R", kw: "Một nghìn / Yên Nhật", cn: "一千日元。", py: "Yì qiān Rìyuán.", jp: "千円です。", rm: "Sen en desu.", vi: "Một nghìn yên Nhật ạ.", en: "It is one thousand yen." },
+      { who: "L", kw: "Đắt quá", cn: "太贵了！便宜一点可以吗？", py: "Tài guì le! Piányi yìdiǎn kěyǐ ma?", jp: "高すぎます！安くしてください。", rm: "Takasugimasu! Yasuku shite kudasai.", vi: "Đắt quá! Giảm giá một chút được không ạ?", en: "Too expensive! Could you make it a little cheaper?" },
+      { who: "R", kw: "Một trăm", cn: "好的，便宜一百日元！", py: "Hǎo de, piányi yì bǎi Rìyuán!", jp: "いいですよ、百円安くします！", rm: "Ii desu yo, hyaku en yasuku shimasu!", vi: "Được thôi, giảm cho bạn một trăm yên nhé!", en: "Sure, I'll take one hundred yen off!" }
+    ]
+  },
+  4: {
+    scene: "⏰ Sáng sớm chuẩn bị đi học / Getting ready in the morning",
+    lines: [
+      { who: "L", kw: "Mấy giờ rồi?", cn: "现在几点了？", py: "Xiànzài jǐ diǎn le?", jp: "今、何時ですか？", rm: "Ima, nanji desu ka?", vi: "Bây giờ là mấy giờ rồi?", en: "What time is it now?" },
+      { who: "R", kw: "Hôm nay / Buổi sáng", cn: "今天上午八点！", py: "Jīntiān shàngwǔ bā diǎn!", jp: "今日の午前八時です！", rm: "Kyō no gozen hachiji desu!", vi: "Hôm nay 8 giờ sáng rồi!", en: "It's 8:00 AM today!" },
+      { who: "L", kw: "Ngày mai / Lịch hẹn", cn: "明天我们有预约吗？", py: "Míngtiān wǒmen yǒu yùyuē ma?", jp: "明日、予約がありますか？", rm: "Ashita, yoyaku ga arimasu ka?", vi: "Ngày mai chúng ta có lịch hẹn không?", en: "Do we have an appointment tomorrow?" },
+      { who: "R", kw: "Cuối tuần / Buổi chiều", cn: "周末下午三点见！", py: "Zhōumò xiàwǔ sān diǎn jiàn!", jp: "週末の午後三時に会いましょう！", rm: "Shūmatsu no gogo sanji ni aimashō!", vi: "Hẹn gặp nhau lúc 3 giờ chiều cuối tuần nhé!", en: "See you at 3:00 PM this weekend!" }
+    ]
+  },
+  5: {
+    scene: "🍜 Nhà hàng ấm cúng / Cozy restaurant",
+    lines: [
+      { who: "L", kw: "Thực đơn / Ăn cơm", cn: "我要看菜单，我们吃饭吧！", py: "Wǒ yào kàn càidān, wǒmen chīfàn ba!", jp: "メニューをください。ご飯を食べましょう！", rm: "Menyū o kudasai. Gohan o tabemashō!", vi: "Cho mình xem thực đơn, chúng ta ăn cơm thôi!", en: "May I see the menu? Let's eat!" },
+      { who: "R", kw: "Không ăn cay / Nước lọc", cn: "我不要辣，请给我白开水。", py: "Wǒ bú yào là, qǐng gěi wǒ báikāishuǐ.", jp: "辛くしないでください。お水をお願いします。", rm: "Karaku shinaide kudasai. Omizu o onegai shimasu.", vi: "Mình không ăn cay, cho mình xin nước lọc nhé.", en: "No spicy, please. May I have some water?" },
+      { who: "L", kw: "Ngon quá / Cạn ly", cn: "真好吃！干杯！", py: "Zhēn hǎochī! Gānbēi!", jp: "おいしいです！乾杯！", rm: "Oishii desu! Kanpai!", vi: "Ngon quá! Cạn ly nào!", en: "So delicious! Cheers!" },
+      { who: "R", kw: "Tính tiền / Mang về", cn: "买单，剩下的请打包！", py: "Mǎidān, shèngxià de qǐng dǎbāo!", jp: "お会計お願いします。残りは持ち帰りで！", rm: "Okaikei onegai shimasu. Nokori wa mochikaeri de!", vi: "Tính tiền giúp mình, phần còn lại cho mang về nhé!", en: "Check please, and could we pack the rest to go?" }
+    ]
+  }
+};
+
+function getLessonData(day) {
+  if (day <= TOPICS.length) return TOPICS[day - 1];
+  const themeIdx = (day - 6) % EXTRA_THEMES.length;
+  const phase = day <= 30 ? "Cơ bản (Miễn phí)" : (day <= 60 ? "Trung cấp ứng dụng" : "Cao cấp & Công sở");
+  const baseTopic = TOPICS[(day - 1) % TOPICS.length];
+  return {
+    title: `Ngày ${day}: ${EXTRA_THEMES[themeIdx]} (${phase})`,
+    desc: `Luyện phản xạ từ vựng & mẫu câu ${EXTRA_THEMES[themeIdx]} chuẩn bản xứ`,
+    enDesc: `Practice vocabulary & native expressions for ${EXTRA_THEMES[themeIdx]}`,
+    words: baseTopic.words.map((w, idx) => ({
+      ...w,
+      vi: idx === 0 ? `${w.vi} (Chủ đề ${EXTRA_THEMES[themeIdx]})` : w.vi
+    }))
+  };
+}
+
+function getDialogueForDay(day) {
+  if (DIALOGUE_SCRIPTS[day]) return DIALOGUE_SCRIPTS[day];
+  const lesson = getLessonData(day);
+  const w = lesson.words;
+  return {
+    scene: `🎬 Tình huống minh họa • Ngày ${day} / Day ${day}`,
+    lines: w.slice(0, 6).map((item, idx) => ({
+      who: idx % 2 === 0 ? "L" : "R",
+      kw: item.vi,
+      cn: `${item.cn}！`,
+      py: item.py,
+      jp: `${item.jp}！`,
+      rm: item.rm,
+      vi: `Luyện dùng từ "${item.vi}" trong hội thoại thực tế.`,
+      en: `Practice using "${item.en || item.vi}" in real conversation.`
+    }))
+  };
+}
+
+// ================= TRẠNG THÁI & LƯU TRỮ =================
+let state = JSON.parse(localStorage.getItem('littleseed_v5')) || {
+  currentDay: 1, stars: 0, proUnlocked: false, completedDays: {}, gameRewards: {},
+  perfectSpeechCount: 0, streak: 1, lastStudyDate: new Date().toDateString(),
+  profile: { name: "", goal: "" }, voiceCnURI: "", voiceJpURI: ""
+};
+
+function updateDailyStreak() {
+  const today = new Date().toDateString();
+  if (state.lastStudyDate !== today) {
+    const yesterday = new Date(Date.now() - 86400000).toDateString();
+    state.streak = (state.lastStudyDate === yesterday) ? (state.streak || 1) + 1 : 1;
+    state.lastStudyDate = today;
+  }
+}
+updateDailyStreak();
+
+function getRankInfo(stars) {
+  if (stars >= 351) return { icon: "👑", title: "Đại Sứ Song Ngữ Nhí", next: "Đã đạt cấp cao nhất!", pct: 100 };
+  if (stars >= 151) return { icon: "🌸", title: "Hoa Anh Đào Thông Thái", next: `Còn ${351 - stars} Sao lên Đại Sứ Nhí`, pct: Math.round(((stars - 151) / 200) * 100) };
+  if (stars >= 51)  return { icon: "🌿", title: "Chồi Non Chăm Chỉ", next: `Còn ${151 - stars} Sao nở Hoa Anh Đào`, pct: Math.round(((stars - 51) / 100) * 100) };
+  return { icon: "🌱", title: "Hạt Mầm Nhỏ", next: `Tích lũy ${51 - stars} Sao nữa lên Chồi Non!`, pct: Math.max(8, Math.round((stars / 51) * 100)) };
+}
+
+function saveState() {
+  localStorage.setItem('littleseed_v5', JSON.stringify(state));
+  const doneCount = Object.keys(state.completedDays).length;
+  const rank = getRankInfo(state.stars);
+  const displayName = (state.profile && state.profile.name) ? state.profile.name : "Bé Hạt Mầm";
+
+  document.getElementById('totalStars').innerText = state.stars;
+  document.getElementById('completedDays').innerText = doneCount;
+  document.getElementById('streakCount').innerText = state.streak || 1;
+  document.getElementById('userNameDisplay').innerText = displayName;
+  document.getElementById('rankIconHeader').innerText = rank.icon;
+  document.getElementById('unlockAllBtn').innerText = state.proUnlocked ? "✅ Đã mở khóa 90 Ngày" : "🔓 Mở khóa 90 Ngày";
+  document.getElementById('seedIcon').innerText = rank.icon;
+  document.getElementById('seedTitle').innerText = rank.title;
+  document.getElementById('seedNextHint').innerText = rank.next;
+  document.getElementById('seedProgressBar').style.width = `${rank.pct}%`;
+  renderLeaderboard();
+}
+
+function toggleProUnlock() {
+  stopDialogueVideo();
+  state.proUnlocked = !state.proUnlocked;
+  saveState(); renderSidebar(); renderMain();
+}
+
+function renderLeaderboard() {
+  const container = document.getElementById('leaderboardList');
+  if (!container) return;
+  const myName = (state.profile && state.profile.name) ? state.profile.name : "Bạn (Bé Hạt Mầm)";
+  const myEntry = { name: myName + " (Bạn)", stars: state.stars, days: Object.keys(state.completedDays).length, isMe: true };
+  const merged = DEFAULT_LEADERBOARD.filter(item => item.name !== state.profile?.name);
+  merged.push(myEntry);
+  merged.sort((a, b) => b.stars - a.stars);
+  const medals = ["🥇", "🥈", "🥉", "4", "5", "6"];
+  container.innerHTML = merged.slice(0, 6).map((u, i) => `
+    <div class="lb-row ${u.isMe ? 'me' : ''}">
+      <span class="lb-rank">${medals[i] || (i+1)}</span>
+      <span class="lb-info" title="${u.name}">${u.name}</span>
+      <span class="lb-stars">⭐ ${u.stars}</span>
+    </div>
+  `).join('');
+}
+
+function openRegisterModal() {
+  const doneCount = Object.keys(state.completedDays).length;
+  document.getElementById('modalProgressSummary').innerText = `📊 Thành tích hiện tại: ${state.stars} Sao ⭐ • Hoàn thành ${doneCount}/90 ngày`;
+  if (state.profile) {
+    document.getElementById('inpLearnerName').value = state.profile.name || "";
+    document.getElementById('inpLearnerGoal').value = state.profile.goal || "";
+  }
+  document.getElementById('submitStatusMsg').innerText = "";
+  document.getElementById('registerModal').classList.add('open');
+}
+function closeRegisterModal() { document.getElementById('registerModal').classList.remove('open'); }
+function handleDirectSubmit(e) {
+  e.preventDefault();
+  const name = document.getElementById('inpLearnerName').value.trim();
+  const goal = document.getElementById('inpLearnerGoal').value.trim();
+  state.profile = { ...state.profile, name, goal };
+  saveState();
+  const statusEl = document.getElementById('submitStatusMsg');
+  statusEl.style.color = "#16a34a";
+  statusEl.innerText = `✅ Đã cập nhật tên "${name}" lên Giấy Khen & Bảng Vàng!`;
+}
+
+function openPassportModal() {
+  const doneCount = Object.keys(state.completedDays).length;
+  const rank = getRankInfo(state.stars);
+  const displayName = (state.profile && state.profile.name) ? state.profile.name : "Bé Hạt Mầm";
+  document.getElementById('passName').innerText = displayName;
+  document.getElementById('passRank').innerText = `Danh hiệu: ${rank.icon} ${rank.title}`;
+  document.getElementById('passStars').innerText = state.stars;
+  document.getElementById('passStreak').innerText = state.streak || 1;
+  document.getElementById('certStudentName').innerText = displayName;
+  document.getElementById('certDetailText').innerText = `Đã tích lũy xuất sắc ${state.stars} Sao ⭐, hoàn thành ${doneCount}/90 bài học Song ngữ Nhật - Trung và đạt danh hiệu "${rank.title}".`;
+  const badges = [
+    { icon: "🌱", name: "Khởi Hành", desc: "Hoàn thành Ngày 1", ok: doneCount >= 1 },
+    { icon: "⭐", name: "Thợ Săn Sao", desc: "Đạt từ 30 Sao trở lên", ok: state.stars >= 30 },
+    { icon: "🔥", name: "Bền Bỉ 3 Ngày", desc: "Học liên tiếp 3 ngày", ok: (state.streak || 1) >= 3 },
+    { icon: "🎙️", name: "Giọng Đọc Vàng", desc: "Phát âm chuẩn ≥ 80%", ok: (state.perfectSpeechCount || 0) >= 1 },
+    { icon: "🌸", name: "Chinh Phục Tuần 1", desc: "Hoàn thành 7 ngày học", ok: doneCount >= 7 },
+    { icon: "👑", name: "Tốt Nghiệp 30 Ngày", desc: "Hoàn thành 30 ngày miễn phí", ok: doneCount >= 30 }
+  ];
+  document.getElementById('badgeGrid').innerHTML = badges.map(b => `
+    <div class="ach-badge ${b.ok ? 'unlocked' : ''}">
+      <div class="b-icon">${b.icon}</div>
+      <div class="b-name">${b.name}</div>
+      <div class="b-desc">${b.ok ? '✅ Đã mở khóa' : b.desc}</div>
+    </div>
+  `).join('');
+  document.getElementById('passportModal').classList.add('open');
+}
+function closePassportModal() { document.getElementById('passportModal').classList.remove('open'); }
+
+function downloadCertificatePNG() {
+  const canvas = document.createElement('canvas');
+  canvas.width = 900; canvas.height = 620;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = "#fffbeb"; ctx.fillRect(0, 0, 900, 620);
+  ctx.strokeStyle = "#d97706"; ctx.lineWidth = 14; ctx.strokeRect(24, 24, 852, 572);
+  ctx.lineWidth = 3; ctx.strokeRect(42, 42, 816, 536);
+  const displayName = (state.profile && state.profile.name) ? state.profile.name : "Bé Hạt Mầm";
+  const doneCount = Object.keys(state.completedDays).length;
+  const rank = getRankInfo(state.stars);
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#b45309"; ctx.font = "bold 20px sans-serif";
+  ctx.fillText("CỘNG ĐỒNG HỌC SONG NGỮ NHẬT - TRUNG LITTLESEED", 450, 105);
+  ctx.fillStyle = "#1e3a8a"; ctx.font = "bold 46px sans-serif";
+  ctx.fillText("GIẤY KHEN CHĂM CHỈ", 450, 175);
+  ctx.fillStyle = "#475569"; ctx.font = "22px sans-serif";
+  ctx.fillText("Trân trọng trao tặng bạn nhỏ / học viên:", 450, 235);
+  ctx.fillStyle = "#d97706"; ctx.font = "bold 44px sans-serif";
+  ctx.fillText(displayName, 450, 300);
+  ctx.fillStyle = "#1e293b"; ctx.font = "22px sans-serif";
+  ctx.fillText(`Đã tích lũy xuất sắc ${state.stars} Sao ⭐ • Hoàn thành ${doneCount}/90 ngày học`, 450, 365);
+  ctx.fillText(`Đạt danh hiệu: ${rank.icon} ${rank.title}`, 450, 410);
+  ctx.fillStyle = "#059669"; ctx.font = "bold 20px sans-serif";
+  ctx.fillText("🌱 Gieo mầm ngôn ngữ mỗi ngày • littleseed-jp-cn.github.io", 450, 505);
+  const link = document.createElement('a');
+  link.download = `Giay-Khen-LittleSeed-${displayName.replace(/\s+/g, '-')}.png`;
+  link.href = canvas.toDataURL('image/png');
+  link.click();
+}
+
+// ================= GIỌNG ĐỌC CHUẨN BẢN XỨ =================
+let rankedCnVoices = [], rankedJpVoices = [];
+function scoreVoice(voice, lang) {
+  const name = (voice.name || "").toLowerCase();
+  let score = 0;
+  if (lang === 'cn') {
+    if (voice.lang === 'zh-CN') score += 30;
+    else if (voice.lang.toLowerCase().startsWith('zh')) score += 10;
+    if (name.includes('natural') || name.includes('online')) score += 60;
+    if (name.includes('xiaoxiao') || name.includes('xiaoyi') || name.includes('yunxi')) score += 45;
+    if (name.includes('google')) score += 40;
+    if (name.includes('tingting') || name.includes('meijia') || name.includes('sinji')) score += 30;
+  } else {
+    if (voice.lang === 'ja-JP') score += 30;
+    else if (voice.lang.toLowerCase().startsWith('ja')) score += 10;
+    if (name.includes('natural') || name.includes('online')) score += 60;
+    if (name.includes('nanami') || name.includes('keita') || name.includes('aoi')) score += 45;
+    if (name.includes('google')) score += 40;
+    if (name.includes('kyoko') || name.includes('otoya')) score += 30;
+  }
+  return score;
+}
+function loadNativeVoices() {
+  if (!('speechSynthesis' in window)) return;
+  const all = window.speechSynthesis.getVoices() || [];
+  rankedCnVoices = all.filter(v => v.lang && (v.lang.toLowerCase().startsWith('zh') || v.lang.toLowerCase().startsWith('cmn'))).sort((a, b) => scoreVoice(b, 'cn') - scoreVoice(a, 'cn'));
+  rankedJpVoices = all.filter(v => v.lang && v.lang.toLowerCase().startsWith('ja')).sort((a, b) => scoreVoice(b, 'jp') - scoreVoice(a, 'jp'));
+  if (!state.voiceCnURI && rankedCnVoices[0]) state.voiceCnURI = rankedCnVoices[0].voiceURI;
+  if (!state.voiceJpURI && rankedJpVoices[0]) state.voiceJpURI = rankedJpVoices[0].voiceURI;
+  populateVoiceSelects();
+}
+function populateVoiceSelects() {
+  const selCn = document.getElementById('selVoiceCn');
+  const selJp = document.getElementById('selVoiceJp');
+  if (selCn) {
+    selCn.innerHTML = rankedCnVoices.length
+      ? rankedCnVoices.map(v => `<option value="${v.voiceURI}" ${v.voiceURI === state.voiceCnURI ? 'selected' : ''}>${scoreVoice(v,'cn')>=65?'⭐ ':''}${v.name} (${v.lang})</option>`).join('')
+      : `<option value="">Mặc định thiết bị (zh-CN)</option>`;
+  }
+  if (selJp) {
+    selJp.innerHTML = rankedJpVoices.length
+      ? rankedJpVoices.map(v => `<option value="${v.voiceURI}" ${v.voiceURI === state.voiceJpURI ? 'selected' : ''}>${scoreVoice(v,'jp')>=65?'⭐ ':''}${v.name} (${v.lang})</option>`).join('')
+      : `<option value="">Mặc định thiết bị (ja-JP)</option>`;
+  }
+}
+if ('speechSynthesis' in window) {
+  loadNativeVoices();
+  window.speechSynthesis.onvoiceschanged = loadNativeVoices;
+}
+
+function speakNative(text, lang, rate = 0.92, btnEl = null, onEndCb = null) {
+  if (!('speechSynthesis' in window)) {
+    if (onEndCb) setTimeout(onEndCb, 1600);
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const cleanText = String(text || "").split('/')[0].trim();
+  const utter = new SpeechSynthesisUtterance(cleanText);
+  utter.lang = lang === 'cn' ? 'zh-CN' : 'ja-JP';
+  utter.rate = rate;
+  utter.pitch = 1.03;
+  const pool = lang === 'cn' ? rankedCnVoices : rankedJpVoices;
+  const targetURI = lang === 'cn' ? state.voiceCnURI : state.voiceJpURI;
+  const chosen = pool.find(v => v.voiceURI === targetURI) || pool[0];
+  if (chosen) utter.voice = chosen;
+  if (btnEl) btnEl.classList.add('playing');
+  const clear = () => {
+    if (btnEl) btnEl.classList.remove('playing');
+    if (onEndCb) onEndCb();
+  };
+  utter.onend = clear;
+  utter.onerror = clear;
+  window.speechSynthesis.speak(utter);
+}
+
+// ================= VIDEO HỘI THOẠI MINH HỌA =================
+let dlgState = { idx: 0, lang: 'cn', playing: false, rate: 0.92, timer: null };
+
+function stopDialogueVideo() {
+  dlgState.playing = false;
+  if (dlgState.timer) { clearTimeout(dlgState.timer); dlgState.timer = null; }
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+}
+
+function renderDialogueSection() {
+  const box = document.getElementById('dialogueSection');
+  if (!box) return;
+  const script = getDialogueForDay(state.currentDay);
+  if (dlgState.idx >= script.lines.length) dlgState.idx = 0;
+  const line = script.lines[dlgState.idx];
+  const isCn = dlgState.lang === 'cn';
+  const mainTxt = isCn ? line.cn : line.jp;
+  const subTxt = isCn ? line.py : line.rm;
+  const pct = Math.round(((dlgState.idx + 1) / script.lines.length) * 100);
+
+  box.innerHTML = `
+    <div class="dlg-header">
+      <div>
+        <h3 style="font-size:1.22rem;font-weight:900;color:#312e81;">🎬 Video Hội Thoại Minh Họa (Ngày ${state.currentDay})</h3>
+        <p style="font-size:0.84rem;color:var(--muted);font-weight:600;">Ghép các từ vựng đã học thành đoạn hội thoại hoạt hình có lồng tiếng tự động! <span class="en-sub">Combine learned words into animated voiced dialogues!</span></p>
+      </div>
+      <div class="lang-switch" style="margin:0;">
+        <button class="lang-pill ${isCn?'active':''}" onclick="setDialogueLang('cn')">🇨🇳 Tiếng Trung</button>
+        <button class="lang-pill ${!isCn?'active':''}" onclick="setDialogueLang('jp')">🇯🇵 Tiếng Nhật</button>
+      </div>
+    </div>
+
+    <div class="dlg-stage">
+      <div class="dlg-scene-badge">${script.scene} • Câu ${dlgState.idx + 1}/${script.lines.length}</div>
+      <div class="dlg-actors">
+        <div class="dlg-actor ${line.who==='L'?'speaking':''}">
+          <div class="dlg-avatar">🐼</div>
+          <div class="dlg-name">Gấu Trúc / Panda</div>
+        </div>
+        <div class="dlg-bubble">
+          <span class="dlg-kw">⭐ Từ khóa: ${line.kw}</span>
+          <div class="dlg-main-line">${mainTxt}</div>
+          <div class="dlg-sub-line">${subTxt}</div>
+          <div class="dlg-vi-line">🇻🇳 ${line.vi}</div>
+          ${line.en ? `<div class="dlg-en-line">🇬🇧 ${line.en}</div>` : ''}
+        </div>
+        <div class="dlg-actor dlg-actor-right ${line.who==='R'?'speaking':''}">
+          <div class="dlg-avatar">🐱</div>
+          <div class="dlg-name">Bạn Mèo / Kitty</div>
+        </div>
+      </div>
+      <div class="dlg-progress-track">
+        <div class="dlg-progress-fill" style="width:${pct}%"></div>
+      </div>
+    </div>
+
+    <div class="dlg-controls">
+      <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+        <button class="btn-outline" onclick="stepDialogue(-1)">⏮ Trước</button>
+        <button class="btn-action" style="background:${dlgState.playing?'#ef4444':'#4f46e5'};box-shadow:0 3px 0 ${dlgState.playing?'#b91c1c':'#3730a3'};" onclick="toggleDialoguePlay()">
+          ${dlgState.playing ? '⏸ Tạm dừng' : '▶ Phát hội thoại'}
+        </button>
+        <button class="btn-outline" onclick="stepDialogue(1)">Tiếp ⏭</button>
+        <button class="btn-outline" onclick="replayDialogue()">↺ Phát lại</button>
+      </div>
+      <div style="display:flex;gap:0.4rem;align-items:center;font-size:0.82rem;font-weight:800;color:#334155;">
+        Tốc độ:
+        <button class="btn-speak ${dlgState.rate===0.92?'playing':''}" onclick="setDialogueRate(0.92)">Chuẩn</button>
+        <button class="btn-speak ${dlgState.rate===0.72?'playing':''}" onclick="setDialogueRate(0.72)">🐢 Chậm</button>
+      </div>
+    </div>
+
+    <div class="dlg-script-list">
+      ${script.lines.map((l, i) => `
+        <div class="dlg-script-row ${i===dlgState.idx?'active':''}" onclick="jumpDialogue(${i})">
+          <span style="font-size:1.35rem;">${l.who==='L'?'🐼':'🐱'}</span>
+          <div style="flex:1;">
+            <div style="font-weight:900;color:#0f172a;">${isCn?l.cn:l.jp} <span style="font-weight:700;color:#6366f1;font-size:0.78rem;">(${isCn?l.py:l.rm})</span></div>
+            <div style="font-size:0.78rem;color:#64748b;font-weight:600;">🇻🇳 ${l.vi}</div>
+            ${l.en ? `<div style="font-size:0.75rem;color:#0284c7;font-weight:700;font-style:italic;">🇬🇧 ${l.en}</div>` : ''}
+          </div>
+          <span style="font-size:0.78rem;font-weight:800;color:#4f46e5;">🔊</span>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+function setDialogueLang(l) {
+  stopDialogueVideo();
+  dlgState.lang = l;
+  renderDialogueSection();
+}
+function setDialogueRate(r) {
+  dlgState.rate = r;
+  renderDialogueSection();
+}
+function stepDialogue(dir) {
+  stopDialogueVideo();
+  const len = getDialogueForDay(state.currentDay).lines.length;
+  dlgState.idx = (dlgState.idx + dir + len) % len;
+  renderDialogueSection();
+  const line = getDialogueForDay(state.currentDay).lines[dlgState.idx];
+  speakNative(dlgState.lang === 'cn' ? line.cn : line.jp, dlgState.lang, dlgState.rate);
+}
+function jumpDialogue(i) {
+  stopDialogueVideo();
+  dlgState.idx = i;
+  renderDialogueSection();
+  const line = getDialogueForDay(state.currentDay).lines[i];
+  speakNative(dlgState.lang === 'cn' ? line.cn : line.jp, dlgState.lang, dlgState.rate);
+}
+function replayDialogue() {
+  stopDialogueVideo();
+  dlgState.idx = 0;
+  dlgState.playing = true;
+  playCurrentDialogueLine();
+}
+function toggleDialoguePlay() {
+  if (dlgState.playing) {
+    stopDialogueVideo();
+    renderDialogueSection();
+  } else {
+    dlgState.playing = true;
+    playCurrentDialogueLine();
+  }
+}
+function playCurrentDialogueLine() {
+  if (!dlgState.playing) return;
+  const script = getDialogueForDay(state.currentDay);
+  const line = script.lines[dlgState.idx];
+  renderDialogueSection();
+  speakNative(dlgState.lang === 'cn' ? line.cn : line.jp, dlgState.lang, dlgState.rate, null, () => {
+    if (!dlgState.playing) return;
+    dlgState.timer = setTimeout(() => {
+      if (!dlgState.playing) return;
+      if (dlgState.idx + 1 < script.lines.length) {
+        dlgState.idx++;
+        playCurrentDialogueLine();
+      } else {
+        dlgState.playing = false;
+        renderDialogueSection();
+      }
+    }, 650);
+  });
+}
+
+// ================= HANZI WRITER =================
+let hanziWriterInstance = null, currentHanziWord = "", currentHanziLang = "cn";
+function extractHanzi(str) { return [...new Set((str || "").match(/[\u4e00-\u9faf]/g) || [])]; }
+function openHanziModal(term, reading, meaning, lang) {
+  const chars = extractHanzi(term);
+  if (!chars.length) { alert("Từ này không chứa chữ Hán. Bé hãy bấm nút 🔊 để nghe phát âm nhé!"); return; }
+  currentHanziWord = term; currentHanziLang = lang;
+  document.getElementById('hanziLangBadge').innerText = lang === 'cn' ? '🇨🇳 HỌC VIẾT CHỮ HÁN (TIẾNG TRUNG)' : '🇯🇵 HỌC VIẾT KANJI (TIẾNG NHẬT)';
+  document.getElementById('hanziModalTitle').innerText = term;
+  document.getElementById('hanziModalSub').innerText = `${reading} • ${meaning}`;
+  const tabs = document.getElementById('hanziCharTabs'); tabs.innerHTML = "";
+  chars.forEach((ch, idx) => {
+    const btn = document.createElement('button');
+    btn.type = "button"; btn.className = `hanzi-tab-btn ${idx === 0 ? 'active' : ''}`; btn.innerText = ch;
+    btn.onclick = () => { tabs.querySelectorAll('.hanzi-tab-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); renderHanziChar(ch); };
+    tabs.appendChild(btn);
+  });
+  document.getElementById('hanziModal').classList.add('open');
+  renderHanziChar(chars[0]);
+}
+function closeHanziModal() { document.getElementById('hanziModal').classList.remove('open'); }
+function renderHanziChar(ch) {
+  const target = document.getElementById('hanziWriterTarget'); target.innerHTML = "";
+  document.getElementById('hanziStatus').innerText = `Đang tải hoạt hình nét chữ "${ch}"...`;
+  hanziWriterInstance = HanziWriter.create(target, ch, {
+    width: 224, height: 224, padding: 12, showOutline: true, strokeAnimationSpeed: 1, delayBetweenStrokes: 260,
+    strokeColor: "#059669", radicalColor: "#2563eb", outlineColor: "#cbd5e1", drawingColor: "#f59e0b",
+    onLoadCharDataSuccess: () => { document.getElementById('hanziStatus').innerText = `✨ Xem thứ tự viết nét chữ "${ch}"`; hanziWriterInstance.animateCharacter(); },
+    onLoadCharDataError: () => { document.getElementById('hanziStatus').innerText = `Chưa có dữ liệu hoạt hình cho chữ "${ch}".`; }
+  });
+}
+function animateCurrentHanzi() { if (hanziWriterInstance) { document.getElementById('hanziStatus').innerText = "▶ Đang phát lại từng nét chữ..."; hanziWriterInstance.animateCharacter(); } }
+function quizCurrentHanzi() { if (hanziWriterInstance) { document.getElementById('hanziStatus').innerText = "✏️ Bé dùng ngón tay hoặc chuột đồ theo nét nhé!"; hanziWriterInstance.quiz({ onComplete: () => { document.getElementById('hanziStatus').innerText = "🎉 Giỏi quá! Bé đã viết đúng tất cả các nét!"; } }); } }
+function speakCurrentHanziWord() { if (currentHanziWord) speakNative(currentHanziWord, currentHanziLang, 0.9); }
+
+// ================= SIDEBAR & MAIN =================
+let currentFilter = 'all', activeGame = 'quiz';
+function filterDays(type, btn) {
+  currentFilter = type;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderSidebar();
+}
+function renderSidebar() {
+  const grid = document.getElementById('dayGrid'); grid.innerHTML = '';
+  for (let d = 1; d <= 90; d++) {
+    const isFree = d <= 30;
+    if (currentFilter === 'free' && !isFree) continue;
+    if (currentFilter === 'pro' && isFree) continue;
+    const btn = document.createElement('button');
+    const isLocked = !isFree && !state.proUnlocked;
+    btn.className = 'day-btn' + (isFree ? ' free' : '') + (isLocked ? ' locked' : '') + (state.completedDays[d] ? ' completed' : '') + (state.currentDay === d ? ' active' : '');
+    btn.innerText = d;
+    btn.onclick = () => { stopDialogueVideo(); dlgState.idx = 0; state.currentDay = d; saveState(); renderSidebar(); renderMain(); };
+    grid.appendChild(btn);
+  }
+}
+
+function renderMain() {
+  const main = document.getElementById('mainPanel');
+  const d = state.currentDay;
+  const isFree = d <= 30, isLocked = !isFree && !state.proUnlocked;
+  const lesson = getLessonData(d);
+
+  if (isLocked) {
+    main.innerHTML = `
+      <div class="card lock-screen">
+        <div style="font-size:3.5rem;margin-bottom:0.5rem;">🔒</div>
+        <h3>Nội dung Ngày ${d} thuộc Gói Nâng Cao (Ngày 31 - 90)</h3>
+        <p style="color:var(--muted);max-width:520px;margin:0 auto 1.25rem;font-weight:600;">Bé đang học miễn phí trọn vẹn 30 ngày đầu tiên. Hãy đăng ký qua Google Form hoặc mở khóa toàn bộ 90 ngày nhé!</p>
+        <div style="display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap;">
+          <a href="${GOOGLE_FORM_URL}" target="_blank" rel="noopener noreferrer" class="btn-gift" style="padding:0.65rem 1.2rem;font-size:0.92rem;">📋 Đăng ký qua Google Form ↗</a>
+          <button class="btn-action" onclick="toggleProUnlock()">🔓 Mở khóa thử (Demo)</button>
+        </div>
+      </div>`;
+    return;
+  }
+
+  const vocabHtml = lesson.words.map((w, idx) => {
+    const safeCn = w.cn.replace(/'/g, "\\'"), safeJp = w.jp.replace(/'/g, "\\'"), safeVi = w.vi.replace(/'/g, "\\'"), safePy = w.py.replace(/'/g, "\\'"), safeRm = w.rm.replace(/'/g, "\\'");
+    return `
+      <div class="vocab-item">
+        <div class="v-sticker">${w.e}</div>
+        <div>
+          <div class="v-vi">${idx + 1}. ${w.vi}</div>
+          ${w.en ? `<div class="v-en">🇬🇧 ${w.en}</div>` : ''}
+          <div style="font-size:0.74rem;color:#64748b;font-weight:700;margin-top:2px;">Từ khóa vui mỗi ngày</div>
+        </div>
+        <div class="v-lang-box cn-box">
+          <div class="v-lang-header">
+            <span class="v-main-word cn-word">${w.cn}</span>
+            <div class="btn-group-sm">
+              <button class="btn-speak" onclick="speakNative('${safeCn}', 'cn', 0.92, this)" title="Đọc chuẩn">🔊</button>
+              <button class="btn-speak" onclick="speakNative('${safeCn}', 'cn', 0.68, this)" title="Đọc chậm cho bé">🐢</button>
+              ${extractHanzi(w.cn).length ? `<button class="btn-write" onclick="openHanziModal('${safeCn}', '${safePy}', '${safeVi}', 'cn')">✍️ Viết</button>` : ''}
+            </div>
+          </div>
+          <div class="v-sub">${w.py}</div><span class="v-pitch">🎙️ ${w.cnNote}</span>
+        </div>
+        <div class="v-lang-box jp-box">
+          <div class="v-lang-header">
+            <span class="v-main-word jp-word">${w.jp}</span>
+            <div class="btn-group-sm">
+              <button class="btn-speak" onclick="speakNative('${safeJp}', 'jp', 0.92, this)" title="Đọc chuẩn">🔊</button>
+              <button class="btn-speak" onclick="speakNative('${safeJp}', 'jp', 0.68, this)" title="Đọc chậm cho bé">🐢</button>
+              ${extractHanzi(w.jp).length ? `<button class="btn-write" onclick="openHanziModal('${safeJp}', '${safeRm}', '${safeVi}', 'jp')">✍️ Viết</button>` : ''}
+            </div>
+          </div>
+          <div class="v-sub">${w.rm}</div><span class="v-pitch">🎙️ ${w.jpPitch}</span>
+        </div>
+      </div>`;
+  }).join('');
+
+  const rQuiz = state.gameRewards[`${d}_quiz`], rFc = state.gameRewards[`${d}_fc`], rDict = state.gameRewards[`${d}_dict`], rSpeech = state.gameRewards[`${d}_speech`];
+
+  main.innerHTML = `
+    <div class="card">
+      <div class="hero-banner">
+        <div class="hero-banner-text">
+          <h4>🌈 Hôm nay bé học giỏi lắm! Cố lên nhé! <span class="en-sub">You're doing great today! Keep it up!</span></h4>
+          <p>Học từ vựng → Xem <strong>🎬 Video hội thoại minh họa</strong> → Chơi Mini-game nhận sao!</p>
+        </div>
+        <div class="hero-mascot">🐼✨</div>
+      </div>
+      <div class="lesson-top">
+        <div>
+          <span class="${isFree ? 'tag-free' : 'tag-pro'}">${isFree ? '🎁 MIỄN PHÍ (Ngày 1–30)' : '⭐ CHUYÊN SÂU (Ngày 31–90)'}</span>
+          <h2 style="margin-top:0.4rem;font-size:1.35rem;font-weight:900;color:#0f172a;">${lesson.title}</h2>
+          <p style="color:var(--muted);font-size:0.9rem;font-weight:600;">${lesson.desc}</p>
+          ${lesson.enDesc ? `<span class="en-sub">${lesson.enDesc}</span>` : ''}
+        </div>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+          <a href="${GOOGLE_FORM_URL}" target="_blank" rel="noopener noreferrer" class="btn-gift">📋 Nộp bài / Form ↗</a>
+          <button class="btn-action" style="background:${state.completedDays[d] ? '#10b981' : '#3b82f6'}" onclick="markDayDone(${d})">${state.completedDays[d] ? '✅ Đã hoàn thành' : '✔️ Xong bài hôm nay'}</button>
+        </div>
+      </div>
+      <div class="voice-settings">
+        <span class="ai-badge">🔊 GIỌNG BẢN XỨ</span>
+        <label>🇨🇳 Trung: <select id="selVoiceCn" onchange="state.voiceCnURI = this.value; saveState();"></select></label>
+        <label>🇯🇵 Nhật: <select id="selVoiceJp" onchange="state.voiceJpURI = this.value; saveState();"></select></label>
+        <div class="voice-tip">💡 Mẹo giọng hay nhất: mở bằng <strong>Microsoft Edge</strong> (<em>Xiaoxiao Natural / Nanami Natural</em>), <strong>Chrome</strong> (<em>Google</em>) hoặc <strong>Safari/iPhone</strong>.</div>
+      </div>
+      <div class="vocab-list">${vocabHtml}</div>
+    </div>
+
+    <div class="card dialogue-card" id="dialogueSection"></div>
+
+    <div class="card">
+      <div class="game-hub-header">
+        <div>
+          <h3 style="font-size:1.22rem;font-weight:900;">🎮 Góc Chơi Mini-Game (Ngày ${d})</h3>
+          <p style="font-size:0.85rem;color:var(--muted);font-weight:600;">Chơi đủ 4 trò để gom tối đa <strong>+18 sao</strong> và nhận Huy hiệu nhé! <span class="en-sub">Play all 4 games to earn up to +18 stars and Badges!</span></p>
+        </div>
+        <button class="btn-outline" onclick="openPassportModal()">🏆 Xem Giấy khen</button>
+      </div>
+      <div class="game-tabs">
+        <div class="game-tab ${activeGame==='quiz'?'active':''} ${rQuiz?'done':''}" onclick="switchGame('quiz')"><span class="g-title">1. 🎯 Đố vui nhanh</span><span class="g-star">${rQuiz ? '✅ Đã nhận +5⭐' : '+5 sao'}</span></div>
+        <div class="game-tab ${activeGame==='fc'?'active':''} ${rFc?'done':''}" onclick="switchGame('fc')"><span class="g-title">2. 🃏 Lật thẻ 3D</span><span class="g-star">${rFc ? '✅ Đã nhận +3⭐' : '+3 sao'}</span></div>
+        <div class="game-tab ${activeGame==='dict'?'active':''} ${rDict?'done':''}" onclick="switchGame('dict')"><span class="g-title">3. ✍️ Chính tả</span><span class="g-star">${rDict ? '✅ Đã nhận +5⭐' : '+5 sao'}</span></div>
+        <div class="game-tab ${activeGame==='speech'?'active':''} ${rSpeech?'done':''}" onclick="switchGame('speech')"><span class="g-title">4. 🎙️ Tập nói</span><span class="g-star">${rSpeech ? '✅ Đã nhận +5⭐' : '+5 sao'}</span></div>
+      </div>
+      <div class="game-stage" id="gameStage"></div>
+    </div>`;
+
+  populateVoiceSelects();
+  renderDialogueSection();
+  renderGameStage();
+}
+
+function markDayDone(d) { state.completedDays[d] = !state.completedDays[d]; saveState(); renderSidebar(); renderMain(); }
+function awardStars(gameKey, pts) {
+  const fullKey = `${state.currentDay}_${gameKey}`;
+  if (!state.gameRewards[fullKey]) { state.gameRewards[fullKey] = true; state.stars += pts; state.completedDays[state.currentDay] = true; saveState(); renderSidebar(); }
+}
+function switchGame(g) {
+  activeGame = g;
+  quizState = { idx: 0, score: 0, answered: false };
+  fcState = { idx: 0, flipped: false, viewed: new Set([0]) };
+  dictState = { idx: 0, correct: 0, lang: 'cn', showHint: false, feedback: '' };
+  speechState = { idx: 0, lang: 'cn', transcript: '', score: null, listening: false };
+  renderMain();
+}
+
+let quizState = { idx: 0, score: 0, answered: false }, fcState = { idx: 0, flipped: false, viewed: new Set([0]) };
+let dictState = { idx: 0, correct: 0, lang: 'cn', showHint: false, feedback: '' }, speechState = { idx: 0, lang: 'cn', transcript: '', score: null, listening: false };
+
+function renderGameStage() {
+  const stage = document.getElementById('gameStage'); if (!stage) return;
+  const words = getLessonData(state.currentDay).words;
+  if (activeGame === 'quiz') {
+    if (quizState.idx >= words.length) {
+      const passed = quizState.score >= 6; if (passed) awardStars('quiz', 5);
+      stage.innerHTML = `<div style="text-align:center;padding:1.5rem;"><div style="font-size:3.5rem;">${passed ? '🏆' : '💪'}</div><h3>Hoàn thành Đố Vui: ${quizState.score}/${words.length} câu đúng!</h3><p style="margin:0.5rem 0 1rem;color:var(--muted);font-weight:700;">${passed ? 'Xuất sắc! Bé nhận được +5 sao!' : 'Đạt từ 6/10 câu để nhận +5 sao nhé!'}</p><div style="display:flex;gap:0.6rem;justify-content:center;flex-wrap:wrap;"><button class="btn-action" onclick="switchGame('quiz')">🔄 Chơi lại</button><button class="btn-trophy" onclick="openPassportModal()">🏆 Xem Giấy Khen</button></div></div>`;
+      return;
+    }
+    const cur = words[quizState.idx], isCn = quizState.idx % 2 === 0;
+    const questionText = isCn ? `${cur.cn} (${cur.py})` : `${cur.jp} (${cur.rm})`;
+    const choices = [cur]; while (choices.length < 4) { const rand = words[Math.floor(Math.random() * words.length)]; if (!choices.includes(rand)) choices.push(rand); }
+    choices.sort(() => Math.random() - 0.5);
+    stage.innerHTML = `<div style="display:flex;justify-content:space-between;margin-bottom:0.75rem;font-size:0.86rem;color:var(--muted);font-weight:700;"><span>Câu ${quizState.idx + 1}/${words.length}</span><span>Điểm: <strong>${quizState.score}</strong></span></div><div style="text-align:center;margin:1rem 0;"><span style="font-size:0.84rem;background:#dbeafe;color:#1e40af;font-weight:800;padding:4px 12px;border-radius:999px;">${isCn ? '🇨🇳 Tiếng Trung nghĩa là gì?' : '🇯🇵 Tiếng Nhật nghĩa là gì?'}</span><h3 style="font-size:1.7rem;margin:0.6rem 0;font-weight:900;">${questionText}</h3><button class="btn-speak" onclick="speakNative('${(isCn?cur.cn:cur.jp).replace(/'/g,"\\'")}', '${isCn?'cn':'jp'}', 0.92, this)">🔊 Nghe phát âm</button></div><div class="quiz-options">${choices.map(c => `<button class="quiz-opt" onclick="answerQuiz(this, ${c === cur})">${c.e} ${c.vi} ${c.en ? `<br><small style="color:#0284c7;font-weight:700;">${c.en}</small>` : ''}</button>`).join('')}</div>`;
+  }
+  if (activeGame === 'fc') {
+    const cur = words[fcState.idx], allViewed = fcState.viewed.size >= words.length; if (allViewed) awardStars('fc', 3);
+    stage.innerHTML = `<div style="text-align:center;margin-bottom:0.75rem;font-size:0.86rem;color:var(--muted);font-weight:700;">Thẻ <strong>${fcState.idx + 1}/${words.length}</strong> • Đã xem: <strong>${fcState.viewed.size}/10</strong> ${allViewed ? '<span style="color:#16a34a;font-weight:900;">(🎉 Đã nhận +3 sao!)</span>' : ''}</div><div class="flashcard-wrap ${fcState.flipped ? 'flipped' : ''}" onclick="flipCard()"><div class="flashcard-inner"><div class="fc-front"><div style="font-size:4.2rem;margin-bottom:0.4rem;">${cur.e}</div><h3 style="font-size:1.5rem;font-weight:900;">${cur.vi}</h3>${cur.en ? `<div style="font-size:1rem;color:#0284c7;font-weight:800;margin-top:0.2rem;">🇬🇧 ${cur.en}</div>` : ''}<p style="font-size:0.82rem;color:var(--muted);margin-top:0.7rem;font-weight:700;">👆 Chạm vào thẻ để lật mặt sau</p></div><div class="fc-back" onclick="event.stopPropagation(); flipCard();"><div style="width:100%;"><div style="font-size:0.74rem;color:var(--cn-color);font-weight:900;">🇨🇳 TIẾNG TRUNG</div><div style="font-size:1.5rem;font-weight:900;">${cur.cn} <span style="font-size:0.95rem;color:var(--muted);font-weight:700;">(${cur.py})</span></div><div style="display:flex;gap:4px;justify-content:center;margin-top:4px;"><button class="btn-speak" onclick="event.stopPropagation(); speakNative('${cur.cn.replace(/'/g,"\\'")}', 'cn', 0.92, this)">🔊 Nghe</button>${extractHanzi(cur.cn).length ? `<button class="btn-write" onclick="event.stopPropagation(); openHanziModal('${cur.cn.replace(/'/g,"\\'")}', '${cur.py.replace(/'/g,"\\'")}', '${cur.vi.replace(/'/g,"\\'")}', 'cn')">✍️ Viết</button>` : ''}</div></div><hr style="width:100%;border:0;border-top:2px dashed #fde68a;"><div style="width:100%;"><div style="font-size:0.74rem;color:var(--jp-color);font-weight:900;">🇯🇵 TIẾNG NHẬT</div><div style="font-size:1.5rem;font-weight:900;">${cur.jp} <span style="font-size:0.95rem;color:var(--muted);font-weight:700;">(${cur.rm})</span></div><div style="display:flex;gap:4px;justify-content:center;margin-top:4px;"><button class="btn-speak" onclick="event.stopPropagation(); speakNative('${cur.jp.replace(/'/g,"\\'")}', 'jp', 0.92, this)">🔊 Nghe</button>${extractHanzi(cur.jp).length ? `<button class="btn-write" onclick="event.stopPropagation(); openHanziModal('${cur.jp.replace(/'/g,"\\'")}', '${cur.rm.replace(/'/g,"\\'")}', '${cur.vi.replace(/'/g,"\\'")}', 'jp')">✍️ Viết</button>` : ''}</div></div></div></div></div><div class="fc-controls"><button class="btn-outline" onclick="moveCard(-1)">⬅️ Trước</button><button class="btn-action" onclick="flipCard()">🔄 Lật thẻ</button><button class="btn-outline" onclick="moveCard(1)">Tiếp ➡️</button></div>`;
+  }
+  if (activeGame === 'dict') {
+    const cur = words[dictState.idx], targetWord = dictState.lang === 'cn' ? cur.cn : cur.jp; if (dictState.correct >= 5) awardStars('dict', 5);
+    stage.innerHTML = `<div class="dict-box"><div class="lang-switch"><button class="lang-pill ${dictState.lang==='cn'?'active':''}" onclick="setDictLang('cn')">🇨🇳 Tiếng Trung</button><button class="lang-pill ${dictState.lang==='jp'?'active':''}" onclick="setDictLang('jp')">🇯🇵 Tiếng Nhật</button></div><div style="font-size:0.86rem;color:var(--muted);margin-bottom:0.75rem;font-weight:700;">Từ <strong>${dictState.idx + 1}/10</strong> • Đúng: <strong style="color:#16a34a;">${dictState.correct}</strong> (Đúng ≥ 5 từ nhận +5⭐)</div><div style="display:flex;justify-content:center;gap:0.5rem;margin-bottom:0.75rem;flex-wrap:wrap;"><button class="btn-action" onclick="speakNative('${targetWord.replace(/'/g,"\\'")}', '${dictState.lang}', 0.92, this)">🔊 Nghe chuẩn</button><button class="btn-outline" onclick="speakNative('${targetWord.replace(/'/g,"\\'")}', '${dictState.lang}', 0.68, this)">🐢 Nghe chậm</button><button class="btn-outline" onclick="dictState.showHint = !dictState.showHint; renderGameStage();">💡 Gợi ý</button></div>${dictState.showHint ? `<div style="background:#fef3c7;padding:0.5rem;border-radius:10px;font-size:0.88rem;margin-bottom:0.5rem;font-weight:700;">Gợi ý: <strong>${cur.vi}</strong> ${cur.en ? `(${cur.en})` : ''} • Phiên âm: <code>${dictState.lang==='cn'?cur.py:cur.rm}</code></div>` : ''}<input type="text" id="dictInput" class="dict-input" placeholder="Gõ chữ Hán, Pinyin, tiếng Nhật hoặc nghĩa..." onkeydown="if(event.key==='Enter') checkDictation()"><div style="display:flex;justify-content:center;gap:0.6rem;"><button class="btn-action" onclick="checkDictation()">✔️ Kiểm tra</button><button class="btn-outline" onclick="nextDictWord()">Từ tiếp ➡️</button></div>${dictState.feedback ? `<div style="margin-top:0.85rem;font-weight:800;">${dictState.feedback}</div>` : ''}</div>`;
+  }
+  if (activeGame === 'speech') {
+    const cur = words[speechState.idx], isCn = speechState.lang === 'cn';
+    const sampleText = isCn ? cur.cn : cur.jp, sampleSub = isCn ? `${cur.py} (${cur.cnNote})` : `${cur.rm} (${cur.jpPitch})`;
+    stage.innerHTML = `<div class="speech-box"><div class="lang-switch"><button class="lang-pill ${isCn?'active':''}" onclick="setSpeechLang('cn')">🇨🇳 Tiếng Trung</button><button class="lang-pill ${!isCn?'active':''}" onclick="setSpeechLang('jp')">🇯🇵 Tiếng Nhật</button></div><div style="font-size:0.86rem;color:var(--muted);font-weight:700;">Câu <strong>${speechState.idx + 1}/10</strong> • Chuẩn ≥ 70% nhận <strong>+5⭐</strong></div><div style="background:white;border:2px solid var(--border);border-radius:16px;padding:1rem;margin:0.85rem 0;"><div style="font-size:1.8rem;font-weight:900;color:${isCn?'var(--cn-color)':'var(--jp-color)'};">${sampleText}</div><div style="color:var(--muted);font-size:0.9rem;margin:0.25rem 0;font-weight:700;">${sampleSub}</div><div style="font-weight:800;margin-bottom:0.2rem;">Nghĩa: ${cur.e} ${cur.vi}</div>${cur.en ? `<div style="font-size:0.88rem;color:#0284c7;font-weight:700;margin-bottom:0.6rem;">🇬🇧 ${cur.en}</div>` : ''}<div style="display:flex;gap:0.4rem;justify-content:center;"><button class="btn-speak" onclick="speakNative('${sampleText.replace(/'/g,"\\'")}', '${speechState.lang}', 0.92, this)">🔊 Nghe chuẩn</button><button class="btn-speak" onclick="speakNative('${sampleText.replace(/'/g,"\\'")}', '${speechState.lang}', 0.68, this)">🐢 Nghe chậm</button></div></div><button class="mic-btn ${speechState.listening?'recording':''}" onclick="startSpeechRec()" title="Bấm để nói">🎙️</button><div style="font-size:0.86rem;color:var(--muted);font-weight:700;">${speechState.listening ? '🔴 Đang nghe bé đọc...' : 'Bấm Micro và đọc theo giọng mẫu nhé!'}</div>${speechState.score !== null ? `<div style="margin-top:0.9rem;padding:0.75rem;border-radius:12px;background:${speechState.score>=70?'#dcfce7':'#fef3c7'};font-weight:700;"><div>Nghe được: <strong>"${speechState.transcript}"</strong></div><div style="font-size:1.1rem;font-weight:900;margin-top:0.25rem;">Độ chuẩn: ${speechState.score}% ${speechState.score>=70 ? '🎉 Xuất sắc! (+5⭐)' : '🔄 Thử lại nhé!'}</div></div>` : ''}<div style="margin-top:0.9rem;display:flex;justify-content:center;gap:0.6rem;"><button class="btn-outline" onclick="speechState.idx=(speechState.idx+9)%10; speechState.score=null; renderGameStage();">⬅️ Trước</button><button class="btn-outline" onclick="speechState.idx=(speechState.idx+1)%10; speechState.score=null; renderGameStage();">Tiếp ➡️</button></div></div>`;
+  }
+}
+
+function answerQuiz(btn, isCorrect) {
+  if (quizState.answered) return; quizState.answered = true;
+  if (isCorrect) { btn.classList.add('correct'); quizState.score++; } else btn.classList.add('wrong');
+  setTimeout(() => { quizState.idx++; quizState.answered = false; renderGameStage(); }, 750);
+}
+function flipCard() { fcState.flipped = !fcState.flipped; renderGameStage(); }
+function moveCard(step) { fcState.idx = (fcState.idx + step + 10) % 10; fcState.flipped = false; fcState.viewed.add(fcState.idx); renderGameStage(); }
+function setDictLang(l) { dictState.lang = l; dictState.showHint = false; dictState.feedback = ''; renderGameStage(); }
+function normalizeStr(s) { return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[.,!?！？。、\s/]/g, ""); }
+function checkDictation() {
+  const inp = document.getElementById('dictInput'); if (!inp || !inp.value.trim()) return;
+  const userVal = normalizeStr(inp.value), cur = getLessonData(state.currentDay).words[dictState.idx];
+  const validTargets = [cur.cn, cur.py, cur.jp, cur.rm, cur.vi, cur.en || ""].map(normalizeStr);
+  const isMatch = validTargets.some(t => t && (userVal === t || (userVal.length >= 2 && t.includes(userVal))));
+  if (isMatch) { dictState.correct++; dictState.feedback = `<span style="color:#16a34a;">✅ Chính xác! ${cur.cn} (${cur.py}) | ${cur.jp} (${cur.rm}) - ${cur.vi}</span>`; }
+  else dictState.feedback = `<span style="color:#dc2626;">❌ Chưa khớp. Đáp án: ${cur.cn} (${cur.py}) | ${cur.jp} (${cur.rm}) - ${cur.vi}</span>`;
+  renderGameStage();
+}
+function nextDictWord() { dictState.idx = (dictState.idx + 1) % 10; dictState.showHint = false; dictState.feedback = ''; renderGameStage(); }
+function setSpeechLang(l) { speechState.lang = l; speechState.score = null; speechState.transcript = ''; renderGameStage(); }
+function startSpeechRec() {
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SpeechRecognition) { alert("Trình duyệt chưa hỗ trợ nhận diện giọng nói. Hãy mở bằng Chrome hoặc Edge nhé!"); return; }
+  const rec = new SpeechRecognition(); rec.lang = speechState.lang === 'cn' ? 'zh-CN' : 'ja-JP';
+  rec.interimResults = false; rec.maxAlternatives = 1; speechState.listening = true; renderGameStage();
+  rec.onresult = (event) => {
+    const spoken = event.results[0][0].transcript, cur = getLessonData(state.currentDay).words[speechState.idx];
+    const target = speechState.lang === 'cn' ? cur.cn : cur.jp, score = calcSimilarity(spoken, target);
+    speechState.transcript = spoken; speechState.score = score; speechState.listening = false;
+    if (score >= 80) state.perfectSpeechCount = (state.perfectSpeechCount || 0) + 1;
+    if (score >= 70) awardStars('speech', 5);
+    saveState(); renderGameStage();
+  };
+  rec.onerror = (e) => { speechState.listening = false; alert("Không nghe được âm thanh (" + e.error + ")."); renderGameStage(); };
+  rec.onend = () => { if (speechState.listening) { speechState.listening = false; renderGameStage(); } };
+  rec.start();
+}
+function calcSimilarity(a, b) {
+  const s1 = a.replace(/[.,!?！？。、\s]/g, ''), s2 = b.replace(/[.,!?！？。、\s]/g, '');
+  if (!s1 || !s2) return 0; if (s1 === s2) return 100;
+  let matches = 0; for (let ch of s1) { if (s2.includes(ch)) matches++; }
+  const ratio = Math.round((matches / Math.max(s1.length, s2.length)) * 100);
+  return Math.min(100, Math.max(ratio, s2.includes(s1) ? 85 : ratio));
+}
+
+saveState(); renderSidebar(); renderMain();
+</script>
+</body>
+</html>
